@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>湖間漫遊｜船槳測試 V3.4｜連續划槳</title>
+<style>
+:root{--bg:#f0f3ed;--ink:#143c38;--muted:#576d65;--line:#ccd9d0;--accent:#236b61;--gold:#b77532;--white:#fff; font-family:system-ui,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0}header{background:#173e3b;color:white;padding:24px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}h1{font-size:clamp(25px,4vw,36px);margin:0 0 6px}header p{margin:0;color:#d3e5dd;font-size:16px}header a{color:#e2e8dd;font-size:15px}main{max-width:1120px;margin:24px auto;padding:0 20px 40px;display:grid;gap:18px}section{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 3px 12px #173e3b08}h2{font-size:22px;margin:0 0 14px}h3{font-size:17px;margin:0 0 10px}p{line-height:1.6}button,a.button{font:700 16px system-ui;display:inline-block;padding:12px 18px;min-height:46px;border-radius:10px;border:1px solid #b4c9bd;background:#ecf2ec;color:var(--ink);cursor:pointer;text-decoration:none}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e5ac4f;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.status{padding:9px 14px;background:#f0eee5;color:#725522;border-radius:999px;font-weight:700}.status.ok{background:#e1f1e4;color:#176240}.status.err{background:#fae6e3;color:#942c27}.topgrid,.lowergrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.numbers article{padding:14px 10px;background:#eef4ee;border-radius:12px;min-width:0}.numbers span{display:block;font-size:14px;color:var(--muted)}.numbers strong{display:block;font-size:clamp(20px,3vw,32px);font-variant-numeric:tabular-nums;margin-top:4px}.numbers small{font-size:13px;display:block;color:var(--muted)}.note{font-size:15px;color:var(--muted);margin:8px 0}.calrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid #e4eae5;padding:9px 0}.calrow:last-of-type{border-bottom:0}.calrow button{text-align:left}.calrow span{font-variant-numeric:tabular-nums;font-size:15px;color:var(--muted);white-space:nowrap}.notice{border-left:4px solid #cba16a;background:#f7f2e8;padding:12px 14px;border-radius:8px;min-height:48px;font-size:16px;line-height:1.5}.counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.counts article{border:1px solid var(--line);border-radius:14px;padding:15px;background:#f5f8f5}.counts strong{display:block;font-size:48px;line-height:1.1;font-variant-numeric:tabular-nums}.counts span{font-size:16px;font-weight:700}.counts article.active{background:#d2ecd9;border-color:#3e9b67}.hero{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.speedbar{height:14px;background:#e4ebe5;border-radius:8px;overflow:hidden;margin:8px 0}.speedbar i{display:block;background:#23866b;height:100%;width:0;transition:width .12s}.axis-table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:16px}.axis-table th,.axis-table td{padding:8px 5px;border-bottom:1px solid #e1e7e2}.axis-table th:first-child{text-align:left}.axis-table td:first-child{text-align:left;color:var(--muted)}canvas{display:block;width:100%;height:150px;margin:14px 0 4px;background:#f3f7f4;border-radius:10px}.legend{display:flex;gap:16px;font-size:14px;color:var(--muted)}.legend span::before{content:"";display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;background:var(--c)}.sensitivity{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}.sensitivity input{accent-color:var(--accent);max-width:180px}.eventlog{max-height:160px;overflow:auto;font-size:14px;color:var(--muted);margin:12px 0 0;padding-left:20px;line-height:1.6}.firmware{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.firmware h2{margin-bottom:5px}.firmware p{margin:0}.footer{color:var(--muted);font-size:14px}@media(max-width:760px){header{padding:20px}main{padding:0 12px 30px;margin:14px auto}.topgrid,.lowergrid{grid-template-columns:1fr}section{padding:17px}.calrow button{padding:10px;font-size:15px}}
+select{font:inherit;padding:10px 12px;border:1px solid #b4c9bd;border-radius:9px;background:#f5f8f5;color:var(--ink)}#groupHistory{max-height:180px}.actions label{font-size:15px;font-weight:650}</style></head><body>
+<header><div><h1>湖間漫遊｜船槳測試</h1><p>M5StickC Plus 無線感測與划動辨識 · V3.4 連續划槳 · 自動辨識回槳</p></div><a href="game-ble.html?v=2">返回藍牙遊戲</a></header>
+<main>
+<section class="firmware"><div><h2>控制器程式</h2><p class="note">沿用原本已成功的藍牙程式，不需要重新燒錄。</p></div><div class="actions"><button id="copy">複製 Arduino 程式</button><a class="button" href="firmware/CanoePaddleBLE/CanoePaddleBLE.ino" download>下載 .ino</a></div><div id="copyMsg" class="note" role="status"></div></section>
+<section><div class="hero"><h2>藍牙連線</h2><span class="status" id="status" role="status">尚未連線</span></div><div class="actions"><button class="primary" id="connect">連接船槳</button><button id="disconnect" disabled>中斷連線</button><span id="name" class="note">請開啟電腦藍牙並使用 Chrome 或 Edge。</span></div><p id="connectionNote" class="note" role="status">選擇 Canoe-Paddle，不必先在 Windows 設定中配對。</p><div class="actions" style="margin:10px 0"><button id="idleCal" disabled>靜止重新校正（2 秒）</button><span class="status" id="idleStatus">等待靜止校正</span></div><p class="note" id="idleNote">連線後先把船槳放穩，網頁將測量靜止偏移，不會計入划槳。</p><div class="numbers"><article><span>電池電壓</span><strong id="battery">—</strong><small>V（非電量百分比）</small></article><article><span>接收頻率</span><strong id="hz">—</strong><small>筆／秒</small></article><article><span>感測器校正</span><strong id="ready">—</strong><small>裝置正面 A 鍵重新校正</small></article></div></section>
+<div class="topgrid"><section><h2>即時六軸數據</h2><table class="axis-table"><thead><tr><th>感測器</th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody><tr><td>加速度 (g)</td><td id="ax">—</td><td id="ay">—</td><td id="az">—</td></tr><tr><td>角速度 (°/s)</td><td id="gx">—</td><td id="gy">—</td><td id="gz">—</td></tr></tbody></table><canvas id="chart" aria-label="近五秒三軸旋轉角速度"></canvas><div class="legend"><span style="--c:#2877a7">GX</span><span style="--c:#33945e">GY</span><span style="--c:#c37535">GZ</span></div><p class="note">靜止時角速度應接近 0；加速度包含重力，不會三軸都歸零。</p></section>
+<section><h2>划動測試</h2><div class="counts"><article id="leftCard"><span>左側划槳</span><strong id="left">0</strong></article><article id="rightCard"><span>右側划槳</span><strong id="right">0</strong></article></div><div class="numbers"><article><span>目前角速度</span><strong id="speed">—</strong><small>°/s</small></article><article><span>上次划動峰值</span><strong id="peak">—</strong><small>°/s</small></article><article><span>相對一般速度</span><strong id="relative">—</strong><small id="paceLabel">先校正一般划動</small></article></div><div class="speedbar"><i id="speedbar"></i></div><div class="numbers"><article><span>本次有效方向轉角</span><strong id="swingAngle">0°</strong><small id="swingPeak">最近最大方向轉角 0°</small></article><article><span>最低有效轉角</span><strong id="angleGoal">45°</strong><small>未達門檻不計次</small></article><article><span>計次狀態</span><strong id="strokeState" style="font-size:19px">待命</strong><small id="strokeStateNote">直立並靜止 0.3 秒開始</small></article></div><div class="notice" id="result" role="status">尚未取得左右划動樣本。</div><div class="actions" style="margin-top:12px"><button id="reset">重置計數</button><button id="csv" disabled>下載感測紀錄 CSV</button></div><ol class="eventlog" id="events"></ol></section></div>
+<section><div class="hero"><h2>快速動作校正</h2><div class="actions"><button id="importSamples">從測試 CSV 讀取校正</button><input id="importFile" type="file" accept=".csv,text/csv" hidden><button id="clear">清除動作樣本</button></div></div><p class="note">固定感測器，螢幕朝自己、USB 朝下。各錄一次自然的大幅左划、右划；倒數結束後划一次，停在終點，直到網頁顯示完成。若已在新版遊戲校正，這裡會自動讀取。V3.4 暫停換邊樣本排除，並在本測試頁自動記住左右校正。</p><div class="lowergrid"><div><div class="calrow"><button data-t="L" data-mode="normal" disabled>錄製左划</button><span id="Ln">0 / 1</span></div><div class="calrow"><button data-t="R" data-mode="normal" disabled>錄製右划</button><span id="Rn">0 / 1</span></div></div><div><div class="calrow"><button data-t="X" data-mode="ignore" disabled>錄製換邊／抬槳（暫不參與判定）</button><span id="Xn">0 / 1</span></div><div class="calrow"><button id="applyGame" disabled>套用校正樣本到遊戲</button><span>選用</span></div></div></div><div class="sensitivity"><label for="bleSensitivity">船槳靈敏度</label><input id="bleSensitivity" type="range" min="1" max="5" value="3"><output id="thresholdV">3</output><span class="note" id="actualThreshold">門檻 —</span></div><div class="sensitivity"><label for="angleMin">有效划槳角度</label><input id="angleMin" type="range" min="30" max="75" step="5" value="45"><output id="angleMinOut">45°</output><span class="note">左右使用同一方向轉角門檻；完成回槳後可直接連續划，不必每次停 0.3 秒。</span></div><div class="notice" id="calStatus" role="status">請先完成藍牙連線。</div></section>
+<section><div class="hero"><h2>多次划動樣本記錄</h2><span class="status" id="groupStatus">尚未開始</span></div><p class="note">選擇要測的組別，按開始並等候倒數；做完指定次數後按完成。每組可重複測試，不用重新校正。若有漏判也照原定次數划完。</p><div class="actions"><label for="groupSelect">測試動作</label><select id="groupSelect"><option value="IDLE10">靜止 10 秒（零次划動）</option><option value="L5">左划 5 次</option><option value="R5">右划 5 次</option><option value="ALT10">左右交替 10 次</option></select><label for="paceSelect">速度</label><select id="paceSelect"><option value="normal">一般舒適</option><option value="slow">慢速</option><option value="fast">較快（可控制）</option></select><button class="primary" id="groupStart" disabled>開始本組</button><button id="groupEnd" disabled>完成本組</button></div><div class="notice" id="groupResult" style="margin-top:14px" role="status">先完成連線，再依序測試三組動作。</div><ol class="eventlog" id="groupHistory"></ol></section>
+<p class="footer">測試資料僅存在這個分頁，重新整理會清除。CSV 包含原始六軸資料、校正樣本、每組標記、判定結果與動作時間，可用於分析漏判、錯判和延遲。</p>
+</main><script>
+const SERVICE='9b8c0001-75a8-4b45-a6f5-38fce870bb10', DATA='9b8c0002-75a8-4b45-a6f5-38fce870bb10';
+const $=id=>document.getElementById(id),norm=v=>Math.hypot(...v),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const BLE_NAMES={L:'左划',R:'右划',X:'換邊／抬槳'}, raw=[],plots=[],arrivals=[];
+let device=null,char=null,connecting=false,current=null,lastAt=0,lastSeq=null,missed=0,capture=null;
+let bleSamples={L:null,R:null,X:null},bleHistory=[],bleSeg=null,bleBlock=0,bleValley=null,bleLastAction='',counts={L:0,R:0},flashTimer=0,group=null,groupSerial=0,motionAngle=0,lastMotionAngle=0,motionState='待命',motionNote='等待大幅划槳';
+let homeGravity=null,homeFrames=[],homeHold=0,homeArmed=false,homeAngle=180;
+let idleReady=false,idlePending=true,idleCapture=null,idleBias=[0,0,0],idleNoise=0;
+const groupNames={IDLE10:'靜止 10 秒',L5:'左划 5 次',R5:'右划 5 次',ALT10:'左右交替 10 次'},paceNames={normal:'一般舒適',slow:'慢速',fast:'較快'};
+function status(msg,kind=''){$('status').textContent=msg;$('status').className='status '+kind;}
+function parsePacket(v){
+ if(v.byteLength!==18||v.getUint8(3)!==1)throw new Error('資料格式不符，請確認 Arduino 程式。');
+ const a=[6,8,10].map(i=>v.getInt16(i,true)/1000),g=[12,14,16].map(i=>v.getInt16(i,true)/10);
+ return {seq:v.getUint16(0,true),flags:v.getUint8(2),volts:v.getUint16(4,true)/1000,a,g,speed:norm(g)};
+}
+function log(s){const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString('zh-TW')+'　'+s;$('events').prepend(li);while($('events').children.length>15)$('events').lastChild.remove();}
+function addRow(row){raw.push(row);if(raw.length>60000)raw.splice(0,1000);$('csv').disabled=false;}
+function groupKey(){return group?group.id:''}
+function bleEvent(label,t=performance.now(),speed=0,score='',margin='',angle=motionAngle){addRow([Math.round(t),'event','','','','','','','','',label,speed,group?.type||'free',group?.pace||'',groupKey(),bleSensitivity(),bleFloor().toFixed(1),score,margin,'','',Number(angle).toFixed(1),angleGoal(),Number(homeAngle).toFixed(1),homeHold,homeArmed?'ready':motionState]);}
+function bleResetMotion(){bleHistory=[];bleSeg=null;bleBlock=0;bleValley=null;motionAngle=0;motionState='等待回正';motionNote='將槳直立並停 0.3 秒';homeFrames=[];homeHold=0;homeArmed=false;}
+function bleCloseSegment(t,speed){
+ if(bleSeg?.triggered&&(bleSeg.label==='L'||bleSeg.label==='R'))bleEvent('peak:'+bleSeg.label,t,bleSeg.peak.toFixed(1));
+ bleSeg=null;bleBlock=t+45;bleValley={min:speed};
+}
+function bleStrength(side,peak){return clamp(.65+.65*peak/Math.max(bleSamples[side].peak,1),.65,2);}
+function blePace(strength){return strength<.9?'輕緩':strength<1.4?'適中':'較快';}
+function showPeak(side,peak){
+ const strength=bleStrength(side,peak),ratio=peak/Math.max(bleSamples[side].peak,1);
+ $('peak').textContent=peak.toFixed(1);$('relative').textContent=ratio.toFixed(2)+'×';$('paceLabel').textContent=blePace(strength)+'（估計）';
+ $('result').textContent=BLE_NAMES[side]+' · '+blePace(strength)+' · '+ratio.toFixed(2)+' 倍一般角速度';
+}
+function bleFire(seg,side,t,decision){
+ const strength=bleStrength(side,seg.peak);
+ seg.triggered=true;seg.label=side;seg.firedAt=t;seg.strength=strength;
+ counts[side]++;$(side==='L'?'left':'right').textContent=counts[side];if(group?.active)group.detected[side]++;
+ showPeak(side,seg.peak);
+ clearTimeout(flashTimer);$('leftCard').classList.toggle('active',side==='L');$('rightCard').classList.toggle('active',side==='R');
+ flashTimer=setTimeout(()=>{$('leftCard').classList.remove('active');$('rightCard').classList.remove('active');},450);
+ bleLastAction=BLE_NAMES[side]+' · '+blePace(strength);log(bleLastAction);
+ bleEvent('detected:'+side,t,seg.peak.toFixed(1),Number.isFinite(decision.d)?decision.d.toFixed(3):'',Number.isFinite(decision.margin)?decision.margin.toFixed(3):'');
+}
+function sensorReady(){return !!device?.gatt?.connected&&!!current&&(current.flags&1)!==0&&performance.now()-lastAt<1000;}
+function liveReady(){return sensorReady()&&idleReady;}
+function updateButtons(){
+ const good=liveReady();$('importSamples').disabled=!!capture||!!group;$('idleCal').disabled=!sensorReady()||!!idleCapture||!!capture||!!group;
+ document.querySelectorAll('[data-t]').forEach(b=>b.disabled=!good||!!capture||!!group);
+ $('connect').disabled=connecting||!!device?.gatt?.connected;$('disconnect').disabled=!device?.gatt?.connected;
+ $('groupStart').disabled=!good||!!capture||!!group;$('groupEnd').disabled=!group;
+ $('groupSelect').disabled=!!group;$('paceSelect').disabled=!!group;
+ $('applyGame').disabled=!bleValidExamples()||!!group||!!capture;$('clear').disabled=!!group||!!capture;
+ $('bleSensitivity').disabled=!!capture||!!group;$('angleMin').disabled=!!capture||!!group;
+ $('reset').disabled=!!group;
+}
+function showSamples(){
+ for(const [k,id] of [['L','Ln'],['R','Rn'],['X','Xn']])$(id).textContent=(bleSamples[k]?'1':'0')+' / 1';
+ $('calStatus').textContent=bleValidExamples()?'左右校正完成，可直接測試。':bleSamples.L&&bleSamples.R?'左右樣本太相似，請重錄其中一側。':'請錄製一般速度的左划、右划。';
+}
+function cancelCapture(msg){if(capture){capture=null;$('calStatus').textContent=msg||'錄製已取消。';}bleResetMotion();updateButtons();}
+function storeCapture(c,t){
+ capture=null;bleResetMotion();
+ const f=bleFeature(c.frames);
+ if(!f||c.frames.length<60||f.peak<15||f.k<12||f.k>c.frames.length-9||c.frames.filter(s=>s.speed>f.peak*.30).length<5){$('calStatus').textContent='未錄到完整划動，請等倒數結束再划一次，停在終點。';updateButtons();return;}
+ bleSamples[c.label]={vec:f.vec,peak:f.peak};
+ try{localStorage.setItem('canoe_paddle_test_samples_v34',JSON.stringify(bleSamples));}catch(e){}
+ bleEvent('sample:'+c.label,t,f.peak.toFixed(1));showSamples();
+ $('calStatus').textContent=BLE_NAMES[c.label]+'錄製完成，峰值 '+f.peak.toFixed(1)+' °/s。'+(bleValidExamples()?' 可開始測試。':bleSamples.L&&bleSamples.R?' 左右樣本太相似，請重錄。':' 請錄製另一側。');updateButtons();
+}
+function loadGame(){
+ try{const saved=JSON.parse(localStorage.getItem('canoe_paddle_test_samples_v34')||localStorage.getItem('canoe_ble_quick_v1')||'null');
+ if(saved)for(const k of ['L','R','X']){const v=saved[k];if(v&&Array.isArray(v.vec)&&v.vec.length===36&&v.vec.every(Number.isFinite)&&Number.isFinite(v.peak)&&v.peak>0)bleSamples[k]=v;}
+ // V3.4 intentionally starts at a balanced level; do not inherit max sensitivity.
+ }catch(e){}
+ showSamples();if(bleValidExamples())$('calStatus').textContent='已讀取儲存的左右校正，可以直接試划或重新錄製。';
+}
+function groupStart(){
+ if(!liveReady()||group||capture)return;
+ const type=$('groupSelect').value,pace=$('paceSelect').value;
+ group={id:'group-'+(++groupSerial),type,pace,start:performance.now()+2000,active:false,detected:{L:0,R:0}};
+ bleResetMotion();bleEvent('group:prepare');$('groupStatus').textContent='準備中';$('groupStatus').className='status';$('groupResult').textContent='準備 2 秒：將船槳直立並保持靜止';updateButtons();
+}
+function activateGroup(t){if(!group||group.active)return;group.active=true;group.startedAt=t;bleResetMotion();bleEvent('group:start',t);for(const [k,v] of Object.entries(bleSamples))if(v)addRow([Math.round(t),'template','','','','','','','','',k,v.peak,group.type,group.pace,group.id,bleSensitivity(),bleFloor().toFixed(1),'','',JSON.stringify(v)]);$('groupStatus').textContent='錄製中';$('groupStatus').className='status ok';$('groupResult').textContent='開始 '+groupNames[group.type]+'（'+paceNames[group.pace]+'）。完成後按「完成本組」。';}
+function groupEnd(reason='完成'){
+ if(!group)return;
+ const go=group,expected=go.type==='IDLE10'?0:go.type==='ALT10'?10:5,detected=go.detected.L+go.detected.R;
+ bleEvent('group:end:'+reason,performance.now(),detected);
+ const s=groupNames[go.type]+'／'+paceNames[go.pace]+'：預定 '+expected+' 次，系統辨識左 '+go.detected.L+'、右 '+go.detected.R+'（'+reason+'）';
+ const li=document.createElement('li');li.textContent=s;$('groupHistory').prepend(li);$('groupResult').textContent=s;
+ group=null;bleResetMotion();$('groupStatus').textContent=reason;$('groupStatus').className='status';updateButtons();
+}
+function receive(e){
+ let s;try{s=parsePacket(e.target.value);}catch(err){$('connectionNote').textContent=err.message;status('資料格式不符','err');return;}
+ const t=performance.now(),gap=lastAt?t-lastAt:0;let delta=lastSeq===null?1:(s.seq-lastSeq+65536)%65536;
+ if(delta>1&&delta<1000)missed+=delta-1;
+ if(gap>500||delta>15){if(idleCapture)idleReset();bleResetMotion();if(capture)cancelCapture('資料中斷，請重新錄製。');if(group)groupEnd('資料中斷');}
+ lastSeq=s.seq;lastAt=t;arrivals.push(t);while(arrivals.length&&arrivals[0]<t-1000)arrivals.shift();
+ s.t=t;current=s;plots.push(s);while(plots.length&&plots[0].t<t-5000)plots.shift();
+ if(group&&!group.active&&t>=group.start&&(s.flags&1)&&idleReady)activateGroup(t);
+ const marker=idleCapture?'idle_calibration':capture?'calibration:'+capture.label+(t<capture.start?':prepare':':record'):group?(group.active?'test':'prepare'):'free';
+ addRow([Math.round(t),'imu',s.seq,s.flags,...s.a.map(v=>v.toFixed(3)),...s.g.map(v=>v.toFixed(1)),marker,s.speed.toFixed(1),group?.type||'free',group?.pace||'',groupKey(),bleSensitivity(),bleFloor().toFixed(1),'','','',idleReady?corrected(s).speed.toFixed(1):'',motionAngle.toFixed(1),angleGoal(),Number(homeAngle).toFixed(1),homeHold,homeArmed?'ready':motionState]);
+ if(!(s.flags&1)){if(idleReady||idleCapture)idleReset();if(capture)cancelCapture('裝置正在校正，請完成後再錄製。');if(group)groupEnd('裝置重新校正');bleResetMotion();return;}
+ if(idlePending)idleStart(t);
+ if(idleCapture){if(t>=idleCapture.start&&t<=idleCapture.end)idleCapture.samples.push(s);else if(t>idleCapture.end)idleFinish(t);return;}
+ if(!idleReady)return;
+ s=corrected(s);s.dt=.02*Math.max(1,Math.min(3,delta));current.correctedSpeed=s.speed;
+ if(capture){if(t>=capture.start&&t<=capture.end)capture.frames.push(s);else if(t>capture.end)storeCapture(capture,t);return;}
+ if(group&&!group.active){bleResetMotion();return;}
+ if(group?.active&&group.type==='IDLE10'&&t-group.startedAt>=10000){groupEnd();return;}
+ if(bleValidExamples())bleMotion(s,t);else bleResetMotion();
+}
+function bleFeature(frames,k=-1){
+ if(!frames.length)return null;
+ if(k<0)k=frames.reduce((best,s,i)=>s.speed>frames[best].speed?i:best,0);
+ const peak=frames[k].speed,scale=Math.max(peak,8),vec=[];
+ for(let offset=-12;offset<=8;offset+=4){
+   const s=frames[clamp(k+offset,0,frames.length-1)],an=Math.max(1,Math.hypot(...s.a));
+   for(let j=0;j<3;j++)vec.push(s.g[j]/scale);
+   for(let j=0;j<3;j++)vec.push(s.a[j]/an*.6);
+ }
+ return {vec,peak,k};
+}
+function bleDistance(x,y){return Math.sqrt(x.vec.reduce((s,v,i)=>s+(v-y.vec[i])**2,0)/x.vec.length)}
+function bleClassify(f,samples){
+ const rank=Object.entries(samples).filter(([k,v])=>v).map(([k,v])=>({label:k,d:bleDistance(f,v)})).sort((a,b)=>a.d-b.d);
+ if(rank.length<2||rank[0].d>.38||rank[1].d-rank[0].d<.035)return null;
+ return rank[0].label;
+}
+function bleValidExamples(){return !!(bleSamples.L&&bleSamples.R&&bleDistance(bleSamples.L,bleSamples.R)>=.095&&directionAxis())}
+function bleSensitivity(){return +( $('bleSensitivity').value || 5);}
+function angleGoal(){return Number($('angleMin').value||45);}
+function bleFloor(){
+ const normal=Math.min(bleSamples.L?.peak||80,bleSamples.R?.peak||80),i=bleSensitivity()-1;
+ const factor=[.12,.08,.055,.04,.032][i]||.055;
+ const floor=[24,20,16,14,12][i]||16,ceiling=[56,46,36,28,24][i]||36;
+ return Math.max(clamp(normal*factor,floor,ceiling),idleNoise+6);
+}
+function idleQuantile(values,q){const a=[...values].sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor((a.length-1)*q))]||0;}
+function idleStart(t=performance.now()){
+ homeGravity=null;idleReady=false;idlePending=false;idleCapture={start:t+550,end:t+2550,samples:[]};idleBias=[0,0,0];idleNoise=0;bleResetMotion();
+ $('idleStatus').textContent='校正中';$('idleStatus').className='status';
+ $('idleNote').textContent='請完全保持靜止，等待約 2 秒。期間暫停所有划槳判定。';
+ updateButtons();
+}
+function idleFinish(t){
+ const frames=idleCapture.samples;idleCapture=null;
+ if(frames.length<65){$('idleStatus').textContent='資料不足';$('idleStatus').className='status err';$('idleNote').textContent='請按「靜止重新校正」重試。';updateButtons();return;}
+ const bias=[0,1,2].map(i=>idleQuantile(frames.map(x=>x.g[i]),.5));
+ const residual=frames.map(s=>norm(s.g.map((v,i)=>v-bias[i])));
+ const q95=idleQuantile(residual,.95);
+ if(q95>11||norm(bias)>40){
+   $('idleStatus').textContent='校正未通過';$('idleStatus').className='status err';
+   $('idleNote').textContent='校正時仍有較大轉動，請放在穩固桌面，必要時按裝置 A 鍵重新校正，再按網頁靜止重新校正。';
+   bleEvent('idle:failed',t,q95.toFixed(1));updateButtons();return;
+ }
+ idleBias=bias;idleNoise=q95;idleReady=true;bleResetMotion();
+ $('idleStatus').textContent='靜止校正完成';$('idleStatus').className='status ok';
+ $('idleNote').textContent='已扣除靜止偏移；靜止波動 P95 '+q95.toFixed(1)+' °/s。請將槳直立並靜止，看到「待命」即可連續划。';
+ bleEvent('idle:ready',t,q95.toFixed(1));
+ addRow([Math.round(t),'idle_config','','','','','','','','','zero_bias',norm(bias).toFixed(2),'','','',bleSensitivity(),bleFloor().toFixed(1),'','',JSON.stringify({bias,noiseP95:q95})]);
+ updateButtons();
+}
+function idleReset(){homeGravity=null;idleReady=false;idlePending=true;idleCapture=null;idleBias=[0,0,0];idleNoise=0;bleResetMotion();$('idleStatus').textContent='等待靜止校正';$('idleStatus').className='status';}
+function corrected(s){const g=s.g.map((v,i)=>v-idleBias[i]);return {...s,g,speed:norm(g)};}
+// Compare current signed rotational direction against multiple phases of
+// the calibration sample. Use acceleration as a supplementary cue so
+// a slow version of a demonstrated gesture can still be recognized.
+function blePhaseScore(frames,example){
+ const recent=frames.slice(-4).filter(s=>s.speed>2);if(!recent.length)return Infinity;
+ let g=[0,0,0],a=[0,0,0],sum=0;
+ for(const s of recent){const w=Math.max(s.speed,1);sum+=w;const gn=Math.max(s.speed,1),an=Math.max(1,Math.hypot(...s.a));for(let j=0;j<3;j++){g[j]+=s.g[j]/gn*w;a[j]+=s.a[j]/an*w;}}
+ const gn=Math.max(.01,Math.hypot(...g));g=g.map(x=>x/gn);a=a.map(x=>x/sum);
+ let best=Infinity;
+ for(let i=1;i<=4;i++){
+   const off=i*6,ref=example.vec.slice(off,off+3),n=Math.hypot(...ref);
+   if(n<.23)continue;
+   const dot=clamp(g.reduce((v,x,j)=>v+x*ref[j]/n,0),-1,1);
+   const ad=Math.sqrt(a.reduce((v,x,j)=>v+(x-example.vec[off+3+j]/.6)**2,0)/3);
+   const score=(1-dot)*.62+ad*.22+Math.abs(i-3)*.025;
+   best=Math.min(best,score);
+ }
+ return best;
+}
+function bleOnlineClassify(frames,samples,sens=5){
+ const rank=Object.entries(samples).filter(([k,v])=>v).map(([label,v])=>({label,d:blePhaseScore(frames,v)})).sort((a,b)=>a.d-b.d);
+ const max=[.36,.40,.45,.49,.55][sens-1],margin=[.115,.10,.085,.064,.048][sens-1];
+ if(rank.length<2||!Number.isFinite(rank[0].d)||rank[0].d>max||rank[1].d-rank[0].d<margin)return {label:null,d:rank[0]?.d??Infinity,margin:rank.length>1?rank[1].d-rank[0].d:0};
+ return {label:rank[0].label,d:rank[0].d,margin:rank[1].d-rank[0].d};
+}
+
+// Integrate the measured body-frame angular velocity into a relative quaternion.
+// The paddle's long axis is Y in the agreed upright mounting orientation.
+// Rotation purely about Y leaves that shaft direction unchanged.
+function qNext(q,g,dt){
+ const w=norm(g),a=w*Math.PI/180*dt;if(a<1e-8)return q;
+ const s=Math.sin(a/2)/w,d=[Math.cos(a/2),g[0]*s,g[1]*s,g[2]*s];
+ const [qw,qx,qy,qz]=q,[dw,dx,dy,dz]=d;
+ const out=[qw*dw-qx*dx-qy*dy-qz*dz,qw*dx+qx*dw+qy*dz-qz*dy,qw*dy-qx*dz+qy*dw+qz*dx,qw*dz+qx*dy-qy*dx+qz*dw];
+ const n=norm(out);return out.map(v=>v/n);
+}
+function shaftAngle(q){return Math.acos(clamp(1-2*(q[1]*q[1]+q[3]*q[3]),-1,1))*180/Math.PI;}
+// Derive one balanced signed direction axis from the outgoing phases of both
+// demonstrations. Angular magnitude never influences the left/right boundary.
+function directionAxis(){
+ const mean=ex=>{
+   if(!ex)return null;
+   let x=0,z=0;
+   for(let i=0;i<=3;i++){x+=ex.vec[i*6];z+=ex.vec[i*6+2];}
+   const n=Math.hypot(x,z);return n>.1?[x/n,z/n]:null;
+ };
+ const l=mean(bleSamples.L),r=mean(bleSamples.R);
+ if(!l||!r)return null;
+ const x=l[0]-r[0],z=l[1]-r[1],n=Math.hypot(x,z);
+ return n>=.7?[x/n,z/n]:null;
+}
+// A stationary gravity reference is needed at initial start only.
+// After a stroke, recovery is recognized dynamically rather than forcing a pause.
+function checkHome(s){
+ const an=norm(s.a),quiet=an>=.8&&an<=1.2&&s.speed<=Math.max(10,idleNoise+5);
+ const unit=an>.1?s.a.map(v=>v/an):[0,0,0];
+ if(!homeGravity){
+   homeFrames=quiet&&Math.abs(unit[1])>=Math.cos(25*Math.PI/180)?[...homeFrames,unit]:[];
+   if(homeFrames.length>=15){
+     const avg=[0,1,2].map(i=>homeFrames.reduce((sum,v)=>sum+v[i],0)/homeFrames.length),n=norm(avg);
+     homeGravity=avg.map(v=>v/n);homeFrames=[];homeAngle=0;homeHold=15;
+     bleEvent('home:captured',s.t??performance.now());
+   }else{homeAngle=180;homeHold=0;}
+ }else{
+   homeAngle=Math.acos(clamp(homeGravity.reduce((sum,v,i)=>sum+v*unit[i],0),-1,1))*180/Math.PI;
+   homeHold=quiet&&homeAngle<=17?Math.min(15,homeHold+1):0;
+ }
+ return homeHold>=15;
+}
+function strokeReset(t){
+ if(bleSeg)lastMotionAngle=bleSeg.peakPos;
+ bleSeg=null;bleBlock=0;bleHistory=[];motionAngle=0;homeArmed=true;motionState='待命';motionNote='可以直接開始下一划';
+}
+function finishStroke(z,t,reason){
+ if(z.label)bleEvent('peak:'+z.label,t,z.peak.toFixed(1),'','',z.peakPos);
+ bleEvent('rearm:'+reason,t,'','','',z.peakPos);
+ strokeReset(t);
+}
+function newStroke(sign,amount,s,t){
+ const z={sign,pos:Math.max(0,amount),peakPos:Math.max(0,amount),maxAngle:Math.max(0,amount),peak:s.speed,active:1,start:t,phase:'out',minReturn:Infinity,label:null,quiet:0};
+ bleSeg=z;motionAngle=z.pos;bleEvent('motion:start',t,s.speed.toFixed(1));return z;
+}
+function countIfReady(z,t,goal){
+ if(!z.label&&z.phase==='out'&&z.pos>=goal&&z.active>=4){
+   const side=z.sign>0?'L':'R';
+   bleFire(z,side,t,{d:NaN,margin:NaN});bleLastAction=BLE_NAMES[side]+' · 大幅划槳';
+   bleEvent('angle:'+side,t,'','','',z.pos);
+ }
+}
+function bleMotion(s,t){
+ const floor=Math.max(10,idleNoise+5,Math.min(19,bleFloor()*.55));
+ const dt=s.dt||.02,goal=angleGoal(),axis=directionAxis(),home=checkHome(s);
+ if(!axis)return;
+ // Integrate the signed rotation along the symmetric calibrated stroke axis.
+ // The two signs use exactly the same thresholds.
+ let p=s.g[0]*axis[0]+s.g[2]*axis[1];
+ if(Math.abs(p)<Math.max(2,idleNoise*1.5))p=0;
+ if(!bleSeg){
+   if(!homeArmed){
+     if(home){strokeReset(t);bleEvent('home:ready',t);}
+     else{motionState='等待回正';motionNote='首次開始前，將槳直立並停 0.3 秒';}
+     return;
+   }
+   if(Math.abs(p)<floor){motionAngle=0;return;}
+   newStroke(Math.sign(p),Math.abs(p)*dt,s,t);
+ }else{
+   const z=bleSeg,along=p*z.sign;
+   z.pos+=along*dt;
+   z.quiet=s.speed<=Math.max(11,idleNoise+5)?z.quiet+1:0;
+   if(z.phase==='out'){
+     if(along>=floor*.55)z.active++;
+     if(z.pos>=z.peakPos){
+       z.peakPos=z.pos;z.maxAngle=z.peakPos;
+       if(s.speed>z.peak){z.peak=s.speed;if(z.label)showPeak(z.label,z.peak);}
+     }
+     if(z.peakPos-z.pos>=Math.max(5,z.peakPos*.07)&&along<-floor*.4){
+       z.phase='return';z.minReturn=z.pos;
+       if(!z.label&&z.peakPos>=5)bleEvent('reject:small_angle',t,z.peak.toFixed(1),'','',z.peakPos);
+       bleEvent('phase:return',t,z.peak.toFixed(1),'','',z.peakPos);
+     }else if(!z.label&&((z.peakPos<10&&z.quiet>=5)||(homeHold>=5&&z.quiet>=5))){
+       // A small twitch followed by stillness must not poison the next stroke.
+       finishStroke(z,t,'small_idle');return;
+     }
+   }
+   if(z.phase==='return'){
+     z.minReturn=Math.min(z.minReturn,z.pos);
+     const recovered=z.peakPos-z.minReturn;
+     const needReturn=Math.min(z.peakPos,Math.max(12,z.peakPos*.45));
+     const enough=recovered>=needReturn;
+     const restart=z.pos-z.minReturn;
+     // 1. Same-side next stroke: the return has reversed again, after
+     // a substantial recovery. Start at that new turnaround, not at the
+     // original gyro origin, so integrated drift cannot accumulate.
+     if(enough&&along>=floor*.55&&restart>=5){
+       const sign=z.sign;finishStroke(z,t,'next_outbound');
+       newStroke(sign,restart,s,t);
+     // 2. Opposite-side stroke without a pause: only count movement
+     // beyond the estimated neutral point, with an 8-degree return margin.
+     }else if(z.pos<=-8&&along<-floor*.55&&enough){
+       const sign=-z.sign,amount=-z.pos-8;
+       finishStroke(z,t,'cross_neutral');
+       newStroke(sign,amount,s,t);
+     // 3. If the user naturally pauses near neutral, a very brief
+     // stationary interval is enough. Never release at the far endpoint.
+     }else if(enough&&z.quiet>=3&&(homeHold>=3||(recovered>=z.peakPos*.72&&Math.abs(z.pos)<=Math.max(12,z.peakPos*.22)))){
+       finishStroke(z,t,'neutral_pause');return;
+     }
+   }
+ }
+ const z=bleSeg;if(!z)return;
+ motionAngle=Math.max(0,z.pos);
+ if(z.phase==='out'){
+   countIfReady(z,t,goal);
+   motionState=z.label?'已計 1 次':'判斷幅度';
+   motionNote=z.label?'正在等待回槳動作':'左右均需達 '+goal+'°';
+ }else{
+   motionState='回槳中';motionNote='返回後可立即接續下一划，不必停頓';
+ }
+}
+async function connect(){
+ if(connecting)return;
+ if(!window.isSecureContext||!navigator.bluetooth){status('瀏覽器不支援','err');$('connectionNote').textContent='請在 Windows 的 Chrome 或 Edge 開啟這個 HTTPS 網址，並確認電腦有藍牙。';return;}
+ connecting=true;updateButtons();status('正在搜尋');
+ try{
+  device=await navigator.bluetooth.requestDevice({filters:[{name:'Canoe-Paddle'},{services:[SERVICE]}],optionalServices:[SERVICE]});
+  device.addEventListener('gattserverdisconnected',disconnected);
+  status('正在連線');const server=await device.gatt.connect(),service=await server.getPrimaryService(SERVICE);
+  char=await service.getCharacteristic(DATA);
+  current=null;lastSeq=null;arrivals.length=0;plots.length=0;missed=0;lastAt=0;idleReset();
+  char.addEventListener('characteristicvaluechanged',receive);
+  await char.startNotifications();
+  status('已連線','ok');$('name').textContent=device.name;$('connectionNote').textContent='已訂閱即時六軸資料，請確認拔線後仍能更新。';
+ }catch(e){if(device?.gatt?.connected)device.gatt.disconnect();status('尚未連線','err');$('connectionNote').textContent='連線未完成：'+e.message+'。請確認控制器開機、程式已更新，且沒有被其他分頁連線。';}
+ finally{connecting=false;updateButtons();}
+}
+function disconnected(){
+ if(char)char.removeEventListener('characteristicvaluechanged',receive);char=null;
+ if(device)device.removeEventListener('gattserverdisconnected',disconnected);device=null;
+ current=null;lastAt=0;lastSeq=null;arrivals.length=0;plots.length=0;idleReset();cancelCapture('已中斷連線，請重新連接。');if(group)groupEnd('藍牙中斷');
+ status('已中斷連線');$('connectionNote').textContent='裝置會重新廣播；再按「連接船槳」即可。';$('name').textContent='尚未連線';updateButtons();
+}
+$('idleCal').onclick=()=>{if(sensorReady()&&!capture&&!group)idleStart();};
+$('connect').onclick=connect;$('disconnect').onclick=()=>{if(device?.gatt?.connected)device.gatt.disconnect();};
+$('copy').onclick=async()=>{
+ try{const res=await fetch('firmware/CanoePaddleBLE/CanoePaddleBLE.ino');if(!res.ok)throw Error('下載失敗');const code=await res.text();if(!code.includes('M5StickCPlus.h'))throw Error('程式尚未部署');await navigator.clipboard.writeText(code);$('copyMsg').textContent='已複製！回 Arduino IDE 按 Ctrl+A，再 Ctrl+V、上傳。';}
+ catch(e){$('copyMsg').textContent='無法自動複製，請按「下載 .ino」或從 GitHub 開啟程式。';}
+};
+function draw(){
+ const canvas=$('chart'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2);
+ if(w<1||h<1)return;if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+ const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const range=Math.max(20,...plots.map(p=>Math.max(...p.g.map(Math.abs)))), now=performance.now();
+ ctx.strokeStyle='#c8d7ce';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();ctx.setLineDash([]);
+ ['#2877a7','#33945e','#c37535'].forEach((c,i)=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();plots.forEach((p,j)=>{const x=w*(1-(now-p.t)/5000),y=h/2-p.g[i]/range*(h/2-8);if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();});
+ ctx.fillStyle='#586f64';ctx.font='12px system-ui';ctx.fillText('±'+range.toFixed(0)+'°/s',8,14);
+}
+
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(!liveReady()||capture||group)return;const t=performance.now(),label=b.dataset.t;bleResetMotion();capture={label,start:t+2000,end:t+5000,frames:[]};$('calStatus').textContent='準備 '+BLE_NAMES[label]+'，保持靜止。';updateButtons();});
+$('bleSensitivity').oninput=()=>{$('thresholdV').textContent=bleSensitivity();bleEvent('sensitivity');bleResetMotion();};
+$('angleMin').oninput=()=>{$('angleMinOut').textContent=angleGoal()+'°';$('angleGoal').textContent=angleGoal()+'°';bleEvent('angle_threshold',performance.now(),'','','',angleGoal());bleResetMotion();};
+$('reset').onclick=()=>{if(group)return;counts={L:0,R:0};bleLastAction='';$('left').textContent=$('right').textContent='0';$('peak').textContent=$('relative').textContent='—';$('paceLabel').textContent='尚無辨識結果';$('events').replaceChildren();$('result').textContent='已重置計數。';bleResetMotion();bleEvent('count:reset');};
+$('importSamples').onclick=()=>{if(!group&&!capture)$('importFile').click();};
+$('importFile').onchange=async(e)=>{
+ const file=e.target.files?.[0];e.target.value='';if(!file||group||capture)return;
+ try{
+  const data=(await file.text()).replace(/^\uFEFF/,'');
+  const rows=[];let row=[],cell='',quote=false;
+  for(let i=0;i<data.length;i++){const c=data[i];if(c==='"'){if(quote&&data[i+1]==='"'){cell+='"';i++;}else quote=!quote;}else if(c===','&&!quote){row.push(cell);cell='';}else if(c==='\n'&&!quote){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}else cell+=c;}
+  if(cell||row.length){row.push(cell.replace(/\r$/,''));rows.push(row);}
+  const cols=rows.shift(),kind=cols.indexOf('kind'),label=cols.indexOf('label'),tpl=cols.indexOf('template_json');
+  const next={L:null,R:null,X:null};
+  for(const r of rows)if(r[kind]==='template'&&['L','R','X'].includes(r[label])){
+    const v=JSON.parse(r[tpl]||'null');
+    if(v&&Array.isArray(v.vec)&&v.vec.length===36&&v.vec.every(Number.isFinite)&&Number.isFinite(v.peak)&&v.peak>0)next[r[label]]=v;
+  }
+  if(!next.L||!next.R)throw Error('找不到完整左右校正樣本');
+  const previous=bleSamples;bleSamples=next;
+  if(!bleValidExamples()){bleSamples=previous;throw Error('左右校正方向太相近');}
+  try{localStorage.setItem('canoe_paddle_test_samples_v34',JSON.stringify(bleSamples));}catch(e){}
+  bleResetMotion();showSamples();$('calStatus').textContent='已從 CSV 讀取左右校正，不必重新錄製。';updateButtons();
+ }catch(err){$('calStatus').textContent='無法匯入：'+err.message+'。請選擇船槳測試 CSV。';}
+};
+$('clear').onclick=()=>{if(group||capture)return;bleSamples={L:null,R:null,X:null};try{localStorage.setItem('canoe_paddle_test_samples_v34',JSON.stringify(bleSamples));}catch(e){}bleResetMotion();showSamples();$('result').textContent='樣本已清除，請重新校正。';updateButtons();};
+$('applyGame').onclick=()=>{if(!bleValidExamples())return;try{localStorage.setItem('canoe_ble_quick_v1',JSON.stringify(bleSamples));/* 靈敏度未同步：正式遊戲仍是上一版判定。 */$('calStatus').textContent='已套用方向樣本。此防誤判算法仍在測試，遊戲靈敏度不會被更改。';}catch(e){$('calStatus').textContent='無法寫入瀏覽器儲存空間。';}};
+$('groupStart').onclick=groupStart;$('groupEnd').onclick=()=>groupEnd();
+$('csv').onclick=()=>{
+ const head=['time_ms','kind','seq','flags','ax_g','ay_g','az_g','gx_deg_s','gy_deg_s','gz_deg_s','label','speed_deg_s','test_group','test_pace','group_id','sensitivity','start_threshold','score','margin','template_json','corrected_speed_deg_s','swing_angle_deg','minimum_angle_deg','neutral_angle_deg','neutral_stable_samples','stroke_state'];
+ const meta=Object.entries(bleSamples).filter(([k,v])=>v).map(([k,v])=>[Math.round(performance.now()),'template','','','','','','','','',k,v.peak,'','','',bleSensitivity(),bleFloor().toFixed(1),'','',JSON.stringify(v)]);
+ const csv='\uFEFF'+[head,...meta,...raw].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='canoe-imu-v3-4-'+new Date().toISOString().replace(/[:.]/g,'-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+setInterval(()=>{
+ const t=performance.now(),live=current&&t-lastAt<1000;
+ if(device?.gatt?.connected&&!connecting){if(!live){status('等待資料','err');bleResetMotion();if(capture)cancelCapture('資料中斷，請重新錄製。');if(group)groupEnd('資料中斷');}else status('已連線','ok');}
+ if(live){
+   $('battery').textContent=current.volts.toFixed(2);$('hz').textContent=arrivals.filter(x=>x>=t-1000).length;$('ready').textContent=current.flags&1?'完成':current.flags&4?'失敗':'校正中';
+   ['ax','ay','az'].forEach((k,i)=>$(k).textContent=current.a[i].toFixed(3));['gx','gy','gz'].forEach((k,i)=>$(k).textContent=current.g[i].toFixed(1));
+   const correctedSpeed=idleReady?corrected(current).speed:0;$('speed').textContent=idleReady?(correctedSpeed<3?0:correctedSpeed).toFixed(1):'—';$('speedbar').style.width=clamp(correctedSpeed/200*100,0,100)+'%';
+   $('connectionNote').textContent=current.flags&4?'零點校正失敗：保持槳靜止，按正面 A 鍵重試。':current.flags&2?'請保持裝置完全靜止，等待校正完成。':'即時接收中 · 觀測到的漏號 '+missed+' 筆（不代表完整無線品質）。';
+ }else{['battery','hz','ready','ax','ay','az','gx','gy','gz','speed'].forEach(k=>$(k).textContent='—');$('speedbar').style.width='0%';}
+ if(capture){if(t<capture.start)$('calStatus').textContent='準備 '+Math.ceil((capture.start-t)/1000)+' 秒 · 保持靜止';else if(t<=capture.end)$('calStatus').textContent='錄製中 '+Math.ceil((capture.end-t)/1000)+' 秒：只做一次 '+BLE_NAMES[capture.label]+'，停在終點。';else if(t>capture.end+1100)cancelCapture('資料中斷，請重新錄製。');}
+ if(idleCapture&&t>idleCapture.end+1000){idleCapture=null;$('idleStatus').textContent='資料中斷';$('idleStatus').className='status err';$('idleNote').textContent='請重新連線或按靜止重新校正。';}
+ if(group){if(!group.active)$('groupResult').textContent='準備 '+Math.max(0,Math.ceil((group.start-t)/1000))+' 秒，將船槳直立並保持靜止。';else $('groupResult').textContent=groupNames[group.type]+' · 已辨識左 '+group.detected.L+'、右 '+group.detected.R+' 次'+(group.type==='IDLE10'?' · 剩餘 '+Math.max(0,Math.ceil((group.startedAt+10000-t)/1000))+' 秒，請完全不動。':'，完成預定動作後按「完成本組」。');}
+ if(bleLastAction==='換邊／抬槳'||bleLastAction==='未確認方向'){if($('result').textContent!==bleLastAction+'，不計次。')$('result').textContent=bleLastAction+'，不計次。';}
+ $('thresholdV').textContent=bleSensitivity();$('actualThreshold').textContent='角速度僅用來啟動動作追蹤';$('swingAngle').textContent=Math.round(motionAngle)+'°';$('swingPeak').textContent='最近最大角度 '+Math.round(bleSeg?.maxAngle??lastMotionAngle)+'°';$('angleGoal').textContent=angleGoal()+'°';$('angleMinOut').textContent=angleGoal()+'°';$('strokeState').textContent=motionState;$('strokeStateNote').textContent=motionNote;updateButtons();draw();
+},100);
+loadGame();updateButtons();
+if(!navigator.bluetooth||!isSecureContext)$('connectionNote').textContent='此瀏覽器未提供 Web Bluetooth，請直接用電腦版 Chrome 或 Edge 開啟 HTTPS 網址。';
+</script></body></html>
