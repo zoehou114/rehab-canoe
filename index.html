@@ -633,7 +633,7 @@ if(paddleSwap){
   paddle.rotation.set(lerp(p.rx,-.5,u),0,p.rz);
  }else if(p.t<.24){
   const u=easeSwap((p.t-.10)/.14);
-  paddle.position.set(lerp(p.x,targetX,u),lift,lerp(p.z,targetZ,u));
+  paddle.position.set(lerp(p.x,targetX,u),lift,lerp(p.z,targetZ,u)-.95*Math.sin(Math.PI*u));
   paddle.rotation.set(-.5,0,lerp(p.rz,p.to*.55,u));
  }else{
   const u=easeSwap((p.t-.24)/.12);
