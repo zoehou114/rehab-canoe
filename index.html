@@ -1,8 +1,16 @@
-<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>湖間漫遊 | V0.25</title><style>
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>湖間漫遊｜划船遊戲</title><style>
 *{box-sizing:border-box}body{margin:0;background:#172c2c;color:#f1ede2;font-family:system-ui,sans-serif;overflow:hidden}#scene{position:absolute;inset:0}canvas{display:block}#hud{position:absolute;inset:0;pointer-events:none;padding:clamp(16px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between}.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.panel{background:#233d3de6;border:1px solid #f1ede244;border-radius:15px;padding:16px 22px;box-shadow:0 4px 18px #172c2c33}small{display:block;font-size:15px;letter-spacing:.08em}strong{font-size:28px}button{pointer-events:auto;border:1px solid #e7e2d0;border-radius:12px;background:#233d3d;color:#f1ede2;padding:14px 24px;font:600 18px system-ui;cursor:pointer}button:focus-visible{outline:3px solid #e9bd70}.hint{align-self:center;text-align:center;background:#233d3de6;padding:12px 24px;border-radius:30px;font-size:18px}.count{text-align:center;min-width:110px}#overlay{position:absolute;inset:0;display:grid;place-items:center;background:#1b333355}#overlay[hidden]{display:none}.menu{text-align:center;background:#203a3aeb;border:1px solid #c8d5c6;border-radius:22px;padding:38px;max-width:90%;box-shadow:0 14px 60px #14282755}.menu h1{font-size:clamp(32px,6vw,64px);margin:0;letter-spacing:.16em}.menu p{font-size:18px;line-height:1.7}.menu button{background:#e2bb79;color:#263d3d;border:0}#error{position:absolute;inset:0;display:none;place-items:center;padding:30px;text-align:center;background:#233d3d}
 #options{display:grid;gap:8px;text-align:left;margin:12px 0}select,input{font:inherit;max-width:100%}select{padding:6px;border-radius:6px}#options label{display:flex;justify-content:space-between;gap:12px;align-items:center}#camStatus{font-size:14px;margin:0}#camBox{position:absolute;right:3%;bottom:22%;width:min(22vw,240px);aspect-ratio:4/3;z-index:10;border:2px solid #eee;border-radius:10px;overflow:hidden;background:#203a3a}#camBox video{width:100%;height:100%;object-fit:fill;transform:scaleX(-1)}.zone{position:absolute;top:0;bottom:0;width:40%;border:1px dashed #fff8;pointer-events:none}.zone.left{left:0}.zone.right{right:0}#meterL,#meterR{position:absolute;bottom:0;width:8px;background:#e2bb79;pointer-events:none}#meterL{left:0}#meterR{right:0}.count{pointer-events:auto;cursor:pointer}.menu{max-height:95vh;overflow:auto;padding:24px}#results{white-space:pre-line;line-height:1.6;margin-top:12px} #progress{width:100%;height:8px;background:#ffffff44;border-radius:10px;margin:8px 0;overflow:hidden}#progress i{display:block;width:0%;height:100%;background:#f4ca79}#version{font-size:12px;opacity:.7}#toast,#countdown{position:fixed;top:22%;left:50%;transform:translateX(-50%);color:#fff7db;background:#173a37ed;border:2px solid #e1be76;border-radius:18px;padding:14px 24px;font-weight:800;font-size:clamp(20px,3vw,42px);text-align:center;z-index:5;pointer-events:none;opacity:0;transition:opacity .15s}#toast.on,#countdown.on{opacity:1}#countdown{top:40%;font-size:64px}#boostFX{position:fixed;inset:0;box-shadow:inset 0 0 65px #ffdd6b;opacity:0;pointer-events:none;transition:opacity .2s}#boostFX.on{opacity:.8}#camLive{position:absolute;bottom:0;width:100%;padding:4px 10px;background:#172c2cda;text-align:center;font-size:13px;pointer-events:none}#trackDot{position:absolute;width:16px;height:16px;border:3px solid white;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#camBox .zone{width:45%;border:2px dashed #fff8}#camBox .zone.active{background:#f9ca5260;border-color:#ffd574}#meterL,#meterR{width:12px;z-index:2;border-radius:5px 5px 0 0}#options{grid-template-columns:1fr 1fr;gap:9px 16px}#options label{display:flex;align-items:center;flex-wrap:wrap}#options button{padding:10px 14px;font-size:16px}#camStatus,#wallet{grid-column:1/-1}#options select{max-width:100%;font-size:16px}#options input[type=range]{max-width:120px;accent-color:#e2bb79}.menu{width:min(650px,94vw);max-height:94vh}.menu h1{font-size:clamp(30px,4vw,54px)}.menu p{margin:10px 0}.count.hit{background:#ae7b32;border-color:#ffdc86}#hud .count{min-width:112px}@media(max-width:600px){#options{grid-template-columns:1fr}.panel{padding:10px 12px}#hud{padding:12px}.hint{font-size:14px;padding:8px;max-width:45vw}.count{min-width:75px!important}#camBox{width:32vw}} 
 #overlay{background:linear-gradient(90deg,#112b2be8 0%,#183a3abb 44%,#203c3b44 100%);place-items:center start;padding:clamp(18px,6vw,100px)}.menu{width:min(510px,94vw);max-height:94vh;text-align:left;padding:clamp(24px,4vw,48px);background:#173937e8;border:1px solid #e7dfbd88;border-radius:25px}.menu h1{font-size:clamp(42px,6vw,72px);letter-spacing:.12em;color:#fff9e9}.menu h2{font-size:32px;margin:12px 0}.eyebrow{color:#e9c886;letter-spacing:.22em;font-size:13px}.menu p{color:#e8eadf}.homeButtons{display:grid;gap:12px;margin:30px 0 12px}.menu button{width:100%;padding:15px;border-radius:14px;font-size:19px}.menu .secondary,.menu .back{background:#ffffff14;border:1px solid #d8e6d9;color:#fff}.menu .back{width:auto;padding:8px 16px;font-size:16px}#options{display:grid;grid-template-columns:1fr;gap:12px}#options label,.shoplabel{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}#shopPreview{height:min(36vh,260px);border-radius:20px;background:radial-gradient(circle at center,#7da5a0,#214744);overflow:hidden;margin:16px 0}#previewCanvas{width:100%;height:100%;display:block}#shopStatus{min-height:1.5em}#homeScreen[hidden],#shopScreen[hidden],#settingsScreen[hidden]{display:none!important}@media(max-width:600px){#overlay{place-items:center;padding:12px}.menu{padding:22px} }
-.shoplabel[hidden]{display:none}.boat-picker{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:12px;margin:16px 0}.boat-picker button{width:52px;height:52px;padding:0;font-size:32px;background:#ffffff20;border:1px solid #f4e3bc;color:#fff}.boat-picker small{color:#d5e4da}.boat-picker #boatName{font-size:22px;font-weight:700;margin-top:3px}.menu #wallet{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 18px;border:1px solid #eed69a;border-radius:16px;background:#102f2be8;color:#fff}.coin-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;border:3px solid #fff0ad;background:#d69e24;color:#fff4c9;font-size:20px;box-shadow:inset 0 0 0 2px #ae7616}.wallet-label{font-size:18px;color:#e6e7d8}#walletAmount{margin-left:auto;font-size:32px;line-height:1;font-variant-numeric:tabular-nums}#shopStatus{font-size:20px;font-weight:700;color:#ffe3a1}#overlay.result-view ~ #camBox{visibility:hidden}#overlay.result-view{place-items:center;background:#102d2ed9;padding:16px}#overlay.result-view .menu{width:min(760px,96vw);max-height:94vh;background:#f7f3e8;color:#1b4442;padding:clamp(22px,3vw,38px);border:3px solid #e6bc6c;text-align:left}#resultScreen h2{font-size:clamp(36px,5vw,54px);color:#194b48;margin:0 0 6px}#resultScreen .result-sub{font-size:20px;color:#496761;margin:0 0 16px}.result-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.result-stat{background:#e4ece3;padding:14px 10px;border-radius:14px;text-align:center}.result-stat strong{font-size:clamp(25px,3vw,36px);color:#184b47;display:block;line-height:1.2}.result-stat span{font-size:18px;color:#355f5a;display:block;margin-top:4px}.result-label{font-size:22px;font-weight:700;margin:18px 0 8px}.ratio-bar{display:flex;height:48px;overflow:hidden;border-radius:12px;background:#d9e1d9}.ratio-bar div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;min-width:0}.ratio-left{background:#286e70}.ratio-right{background:#c66d4f}.ratio-numbers{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin-top:7px}.result-note{font-size:16px;color:#496761;margin:10px 0}.result-actions{display:flex;gap:12px;margin-top:16px}.result-actions button{flex:1;margin:0}.menu #resultHome{background:#e3ece5;color:#1b514d;border:2px solid #58847a}@media(max-width:600px){.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result-actions{flex-direction:column}.result-stat{padding:9px}.result-stat strong{font-size:26px}.result-stat span{font-size:16px}}#courseProgress{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:min(470px,38vw);padding:10px 18px 8px;border:2px solid #e6c878;border-radius:16px;background:#183e3dee;color:#fff7df;box-shadow:0 5px 20px #0b25275c}.progress-heading,.progress-ends{display:flex;justify-content:space-between;align-items:center}.progress-heading{font-size:20px;font-weight:700}.progress-heading strong{font-size:24px}.progress-ends{font-size:15px;margin-top:6px}#progressTrack{position:relative;height:14px;border-radius:12px;margin-top:17px;background:#ffffff55}#progressFill{height:100%;width:0;border-radius:12px;background:#f6c45c}#progressBoat{position:absolute;top:50%;left:5%;font-size:30px;line-height:1;transform:translate(-50%,-60%);filter:drop-shadow(0 2px 2px #17312f)}#overlay.result-view .menu{width:min(700px,96vw);padding:clamp(20px,3vw,34px)}.result-list{border-top:2px solid #8aa8a0;margin:10px 0 4px}.result-line{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 12px;border-bottom:1px solid #c8d8ce;color:#234e49;font-size:20px;line-height:1.2}.result-line strong{font-size:22px;color:#173f3a;font-variant-numeric:tabular-nums}.result-line.important{background:#e6efe4;border-left:5px solid #d39e3f;padding:10px 12px;font-size:23px;font-weight:700}.result-line.important strong{font-size:32px}#resultScreen .result-label{margin-top:14px}@media(max-width:650px){#courseProgress{width:min(52vw,330px);top:12px;padding:7px 10px}.progress-heading{font-size:15px}.progress-heading strong{font-size:18px}.progress-ends{font-size:12px}.result-line{font-size:17px;padding:6px 8px}.result-line strong{font-size:19px}.result-line.important{font-size:19px}.result-line.important strong{font-size:27px}}#overlay.result-view{background:linear-gradient(125deg,#0b292ae8,#173e3cdb);padding:18px}#overlay.result-view .menu{width:min(900px,96vw);max-height:94vh;padding:0;border:1px solid #d5c69e;background:#f8f6ed;border-radius:24px;overflow:auto;box-shadow:0 24px 70px #071b1d99}#resultScreen .result-hero{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:25px 32px;background:linear-gradient(120deg,#174c4b,#286c67);color:#fff8e8;border-bottom:5px solid #d4b272}#resultScreen .result-hero h2{font-size:clamp(35px,4vw,50px);color:#fffdf3;line-height:1.15;letter-spacing:.06em;margin:0 0 8px}#resultScreen .result-hero .result-sub{font-size:19px;color:#e3efdf;margin:0}.result-hero-icon{font-size:48px;line-height:1;flex:none;filter:drop-shadow(0 3px 3px #123d39)}.result-content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);gap:30px;padding:24px 32px 4px}.result-section-title{margin:0;color:#245954;font-size:22px}.result-list{border-top:0;margin:10px 0 0}.result-line{padding:7px 4px;border-bottom:1px solid #dae6dc;color:#3b5e57;font-size:19px}.result-line strong{font-size:21px;color:#173e3a}.result-line.important{margin:0 0 7px;padding:11px 13px;border:0;border-left:5px solid #d1a54d;border-radius:8px;background:#e7f0e7;font-size:21px}.result-line.important strong{font-size:30px;color:#164b45}.result-balance{align-self:start;background:#eef3e9;border:1px solid #d2dfd1;border-radius:16px;padding:18px}.result-balance .result-label{margin:0 0 14px;font-size:22px;color:#245954}.result-balance .result-note{margin:14px 0 0;font-size:16px;line-height:1.5;color:#536d64}#resultScreen .result-actions{display:flex;gap:12px;padding:15px 32px 28px;margin:0}#resultScreen .result-actions button{font-size:20px;font-weight:750;min-height:56px}#resultScreen #resultHome{background:transparent;color:#20544e;border:2px solid #8eafa3}@media(max-width:650px){#resultScreen .result-hero{padding:18px 22px}.result-hero-icon{font-size:36px}.result-content{grid-template-columns:1fr;gap:16px;padding:18px 20px 0}.result-line{font-size:18px;padding:7px 3px}.result-line.important{font-size:19px}.result-line.important strong{font-size:27px}.result-balance{padding:14px}#resultScreen .result-actions{padding:14px 20px 22px;flex-direction:column}}</style></head><body><div id="scene"></div><div id="hud"><div id="courseProgress" role="progressbar" aria-label="航程進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-heading"><span>航程進度</span><strong id="progressPercent">0%</strong></div><div id="progressTrack"><div id="progressFill"></div><span id="progressBoat" aria-hidden="true">🛶</span></div><div class="progress-ends"><span>起點</span><span>終點</span></div></div><div class="row"><div class="panel"><small>森林湖泊 · 航程</small><strong id="distance">0 m</strong><small id="score">金幣 0　航門 0 / 6</small><small id="velocity">0.0 m/s</small><small id="pace">划槳節奏：—</small><small id="timer">時間 0:00</small><small id="version">V0.25</small></div><button id="pause">Ⅱ 暫停</button></div><div class="row" style="align-items:end"><div class="panel count"><small>左側划槳</small><strong id="left">0</strong></div><div class="hint" id="hint">← / → 交替划槳</div><div class="panel count"><small>右側划槳</small><strong id="right">0</strong></div></div></div><div id="toast" role="status"></div><div id="countdown" role="status"></div><div id="boostFX"></div><div id="overlay"><div class="menu"><div id="homeScreen"><div class="eyebrow">FOREST LAKE · V0.25</div><h1>湖間漫遊</h1><p>一起划向下一段風景</p><div class="homeButtons"><button id="start">開始探索</button><button id="openShop" class="secondary">船隻商店</button><button id="openSettings" class="secondary">遊戲設定</button></div><button id="finish" class="secondary" hidden>結束航程</button><div id="results"></div></div><div id="settingsScreen" hidden><button class="back" id="backSettings">‹ 返回</button><h2>遊戲設定</h2><div id="options"><label>難度 <select id="difficulty"><option value="easy">輕鬆</option><option value="normal">標準</option><option value="hard">挑戰</option></select></label><label>鏡頭模式 <select id="mode"><option value="motion">手腕動作偵測</option><option value="color">顏色追蹤</option></select></label><label>靈敏度 <input id="sens" type="range" min="1" max="5" value="4"><output id="sensV">4</output></label><label>轉向 <select id="steer"><option value="real">左划右轉</option><option value="intuitive">同側轉向</option></select></label><label>音效 <input id="sound" type="checkbox" checked></label><button id="camBtn">開啟鏡頭</button><p id="camStatus">坐在鏡頭前，讓肩膀和雙手都在畫面內。雙手向左或右下方模擬划槳。</p><button id="history">最近運動紀錄</button></div></div><div id="resultScreen" hidden><header class="result-hero"><div class="result-hero-text"><h2 id="resultTitle">抵達終點！</h2><p class="result-sub" id="resultSubtitle">這趟航程完成了</p></div><span class="result-hero-icon" aria-hidden="true">🛶</span></header><div class="result-content"><section aria-label="航程明細"><h3 class="result-section-title">航程明細</h3><div class="result-list" role="list"><div class="result-line important" role="listitem"><span>航程時間</span><strong id="resTime">0:00</strong></div><div class="result-line important" role="listitem"><span>左右對稱度</span><strong id="resSym">—</strong></div><div class="result-line" role="listitem"><span>通過航門</span><strong id="resGates">0 / 0</strong></div><div class="result-line" role="listitem"><span>本趟金幣</span><strong id="resCoins">0</strong></div><div class="result-line" role="listitem"><span>划槳次數</span><strong id="resTotal">0</strong></div><div class="result-line" role="listitem"><span>每分鐘划槳</span><strong id="resRate">0</strong></div><div class="result-line" role="listitem"><span>碰撞次數</span><strong id="resBumps">0</strong></div><div class="result-line" role="listitem"><span>加速次數</span><strong id="resBoost">0</strong></div></div></section><section class="result-balance" aria-label="左右划槳比例"><div class="result-label">左右划槳比例</div><div class="ratio-bar" aria-hidden="true"><div id="resLeftBar" class="ratio-left"></div><div id="resRightBar" class="ratio-right"></div></div><div class="ratio-numbers"><span id="resLeft">左 0 次</span><span id="resRight">右 0 次</span></div><p class="result-note">對稱度僅代表偵測到的次數，不代表肌力。</p></section></div><div class="result-actions"><button id="resultAgain">再划一次</button><button id="resultHome">主選單</button></div></div><div id="shopScreen" hidden><button class="back" id="backShop">‹ 返回</button><h2>船隻商店</h2><div id="wallet" aria-label="持有金幣"><span class="coin-icon" aria-hidden="true">★</span><span class="wallet-label">持有金幣</span><strong id="walletAmount">0</strong></div><div id="shopPreview"><canvas id="previewCanvas"></canvas></div><div class="boat-picker"><button type="button" id="prevBoat" aria-label="上一艘船">‹</button><div><small>選擇船型</small><div id="boatName"></div></div><button type="button" id="nextBoat" aria-label="下一艘船">›</button></div><label class="shoplabel" hidden>選擇船型 <select id="skin"><option value="wood">木頭小舟 · 免費</option><option value="raft">竹筏 · 80 金幣</option><option value="duck">黃色小鴨船 · 150 金幣</option><option value="swan">天鵝船 · 220 金幣</option><option value="dragon">龍舟 · 320 金幣</option></select></label><p id="shopStatus"></p><button id="buySkin">購買／使用船隻</button></div></div></div><div id="camBox" hidden><video id="vid" muted playsinline></video><div class="zone left"></div><div class="zone right"></div><div id="meterL"></div><div id="meterR"></div><div id="trackDot" hidden></div><div id="camLive">請在左右框內試划</div></div><div id="error">無法啟動 3D 場景。請確認瀏覽器支援 WebGL，並可連線至 CDN。</div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script><script type="module">
+.shoplabel[hidden]{display:none}.boat-picker{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:12px;margin:16px 0}.boat-picker button{width:52px;height:52px;padding:0;font-size:32px;background:#ffffff20;border:1px solid #f4e3bc;color:#fff}.boat-picker small{color:#d5e4da}.boat-picker #boatName{font-size:22px;font-weight:700;margin-top:3px}.menu #wallet{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 18px;border:1px solid #eed69a;border-radius:16px;background:#102f2be8;color:#fff}.coin-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;border:3px solid #fff0ad;background:#d69e24;color:#fff4c9;font-size:20px;box-shadow:inset 0 0 0 2px #ae7616}.wallet-label{font-size:18px;color:#e6e7d8}#walletAmount{margin-left:auto;font-size:32px;line-height:1;font-variant-numeric:tabular-nums}#shopStatus{font-size:20px;font-weight:700;color:#ffe3a1}#overlay.result-view ~ #camBox{visibility:hidden}#overlay.result-view{place-items:center;background:#102d2ed9;padding:16px}#overlay.result-view .menu{width:min(760px,96vw);max-height:94vh;background:#f7f3e8;color:#1b4442;padding:clamp(22px,3vw,38px);border:3px solid #e6bc6c;text-align:left}#resultScreen h2{font-size:clamp(36px,5vw,54px);color:#194b48;margin:0 0 6px}#resultScreen .result-sub{font-size:20px;color:#496761;margin:0 0 16px}.result-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.result-stat{background:#e4ece3;padding:14px 10px;border-radius:14px;text-align:center}.result-stat strong{font-size:clamp(25px,3vw,36px);color:#184b47;display:block;line-height:1.2}.result-stat span{font-size:18px;color:#355f5a;display:block;margin-top:4px}.result-label{font-size:22px;font-weight:700;margin:18px 0 8px}.ratio-bar{display:flex;height:48px;overflow:hidden;border-radius:12px;background:#d9e1d9}.ratio-bar div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;min-width:0}.ratio-left{background:#286e70}.ratio-right{background:#c66d4f}.ratio-numbers{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin-top:7px}.result-note{font-size:16px;color:#496761;margin:10px 0}.result-actions{display:flex;gap:12px;margin-top:16px}.result-actions button{flex:1;margin:0}.menu #resultHome{background:#e3ece5;color:#1b514d;border:2px solid #58847a}@media(max-width:600px){.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result-actions{flex-direction:column}.result-stat{padding:9px}.result-stat strong{font-size:26px}.result-stat span{font-size:16px}}#courseProgress{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:min(470px,38vw);padding:10px 18px 8px;border:2px solid #e6c878;border-radius:16px;background:#183e3dee;color:#fff7df;box-shadow:0 5px 20px #0b25275c}.progress-heading,.progress-ends{display:flex;justify-content:space-between;align-items:center}.progress-heading{font-size:20px;font-weight:700}.progress-heading strong{font-size:24px}.progress-ends{font-size:15px;margin-top:6px}#progressTrack{position:relative;height:14px;border-radius:12px;margin-top:17px;background:#ffffff55}#progressFill{height:100%;width:0;border-radius:12px;background:#f6c45c}#progressBoat{position:absolute;top:50%;left:5%;font-size:30px;line-height:1;transform:translate(-50%,-60%);filter:drop-shadow(0 2px 2px #17312f)}#overlay.result-view .menu{width:min(700px,96vw);padding:clamp(20px,3vw,34px)}.result-list{border-top:2px solid #8aa8a0;margin:10px 0 4px}.result-line{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 12px;border-bottom:1px solid #c8d8ce;color:#234e49;font-size:20px;line-height:1.2}.result-line strong{font-size:22px;color:#173f3a;font-variant-numeric:tabular-nums}.result-line.important{background:#e6efe4;border-left:5px solid #d39e3f;padding:10px 12px;font-size:23px;font-weight:700}.result-line.important strong{font-size:32px}#resultScreen .result-label{margin-top:14px}@media(max-width:650px){#courseProgress{width:min(52vw,330px);top:12px;padding:7px 10px}.progress-heading{font-size:15px}.progress-heading strong{font-size:18px}.progress-ends{font-size:12px}.result-line{font-size:17px;padding:6px 8px}.result-line strong{font-size:19px}.result-line.important{font-size:19px}.result-line.important strong{font-size:27px}}#overlay.result-view{background:linear-gradient(125deg,#0b292ae8,#173e3cdb);padding:18px}#overlay.result-view .menu{width:min(900px,96vw);max-height:94vh;padding:0;border:1px solid #d5c69e;background:#f8f6ed;border-radius:24px;overflow:auto;box-shadow:0 24px 70px #071b1d99}#resultScreen .result-hero{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:25px 32px;background:linear-gradient(120deg,#174c4b,#286c67);color:#fff8e8;border-bottom:5px solid #d4b272}#resultScreen .result-hero h2{font-size:clamp(35px,4vw,50px);color:#fffdf3;line-height:1.15;letter-spacing:.06em;margin:0 0 8px}#resultScreen .result-hero .result-sub{font-size:19px;color:#e3efdf;margin:0}.result-hero-icon{font-size:48px;line-height:1;flex:none;filter:drop-shadow(0 3px 3px #123d39)}.result-content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);gap:30px;padding:24px 32px 4px}.result-section-title{margin:0;color:#245954;font-size:22px}.result-list{border-top:0;margin:10px 0 0}.result-line{padding:7px 4px;border-bottom:1px solid #dae6dc;color:#3b5e57;font-size:19px}.result-line strong{font-size:21px;color:#173e3a}.result-line.important{margin:0 0 7px;padding:11px 13px;border:0;border-left:5px solid #d1a54d;border-radius:8px;background:#e7f0e7;font-size:21px}.result-line.important strong{font-size:30px;color:#164b45}.result-balance{align-self:start;background:#eef3e9;border:1px solid #d2dfd1;border-radius:16px;padding:18px}.result-balance .result-label{margin:0 0 14px;font-size:22px;color:#245954}.result-balance .result-note{margin:14px 0 0;font-size:16px;line-height:1.5;color:#536d64}#resultScreen .result-actions{display:flex;gap:12px;padding:15px 32px 28px;margin:0}#resultScreen .result-actions button{font-size:20px;font-weight:750;min-height:56px}#resultScreen #resultHome{background:transparent;color:#20544e;border:2px solid #8eafa3}@media(max-width:650px){#resultScreen .result-hero{padding:18px 22px}.result-hero-icon{font-size:36px}.result-content{grid-template-columns:1fr;gap:16px;padding:18px 20px 0}.result-line{font-size:18px;padding:7px 3px}.result-line.important{font-size:19px}.result-line.important strong{font-size:27px}.result-balance{padding:14px}#resultScreen .result-actions{padding:14px 20px 22px;flex-direction:column}}#blePanel{background:#ffffff0f;border:1px solid #d6e2d975;border-radius:16px;padding:15px;margin:14px 0}.menu #blePanel button{font-size:16px;padding:12px;min-height:46px}.menu #bleConnect{background:#e3bc79;color:#143937;border:0}.menu #blePanel .secondary{background:#ffffff13;color:#fff}.ble-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ble-grid button:disabled{opacity:.42;cursor:not-allowed}#bleStatus{margin:7px 0;color:#d5e7de;font-size:16px;line-height:1.5}.ble-help{font-size:14px!important;color:#c9e3d6!important;margin:8px 0!important}#bleLive{display:flex;flex-direction:column;gap:4px;position:absolute;right:clamp(16px,3vw,40px);top:90px;background:#173d3cee;border:1px solid #dbe8cf77;border-radius:12px;padding:10px 16px;color:#fff;min-width:165px;font-size:14px}#bleLive[hidden],#bleSetup[hidden],#blePanel[hidden]{display:none!important}#bleLive strong{font-size:19px;font-weight:750}#bleSkip{margin-top:8px}#bleReadyLine{font-size:14px;color:#d9e9d9;margin-top:6px}.ble-grid .done{background:#d7e8d5!important;color:#16463d!important;border-color:#d7e8d5!important}.ble-badge{display:inline-block;font-size:13px;font-weight:700;color:#f5d795}.menu #bleStartNote{font-size:15px;color:#d9e9d9}.menu #blePanel button:disabled{opacity:.45;cursor:not-allowed}@media(max-width:600px){#bleLive{top:76px;right:10px;padding:8px;min-width:120px}.ble-grid{grid-template-columns:1fr 1fr}#bleLive strong{font-size:16px}}.ble-range,.ble-test-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 5px;font-size:16px;color:#e4eee5}.ble-range input{max-width:50%;accent-color:#e2bb79}.ble-range output{min-width:18px;font-variant-numeric:tabular-nums}.ble-test-label select{max-width:60%;font:inherit;border-radius:8px;padding:6px;background:#f1f5eb;color:#163c38}#bleExport{margin-top:8px}#bleThreshold{margin-top:2px!important}
+.control-choice{display:flex;gap:12px;justify-content:center;margin:8px 0 12px}
+.menu .control-choice button{flex:1;max-width:220px;background:#315650;color:#f6f3e8;border:2px solid #819f93;padding:13px 15px}
+.menu .control-choice button[aria-pressed="true"]{background:#f0cd8c;color:#243f39;border-color:#fff1c5}
+.control-help{margin:6px 0;font-size:16px!important;line-height:1.5!important}
+#cameraPanel{padding:4px 0 10px}#cameraHomeStatus{min-height:1.4em}
+#blePanel[hidden],#cameraPanel[hidden]{display:none!important}
+@media(max-width:480px){.control-choice{gap:8px}.menu .control-choice button{padding:11px 8px;font-size:16px}}
+</style></head><body><div id="scene"></div><div id="hud"><div id="courseProgress" role="progressbar" aria-label="航程進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-heading"><span>航程進度</span><strong id="progressPercent">0%</strong></div><div id="progressTrack"><div id="progressFill"></div><span id="progressBoat" aria-hidden="true">🛶</span></div><div class="progress-ends"><span>起點</span><span>終點</span></div></div><div class="row"><div class="panel"><small>森林湖泊 · 航程</small><strong id="distance">0 m</strong><small id="score">金幣 0　航門 0 / 6</small><small id="velocity">0.0 m/s</small><small id="pace">划槳節奏：—</small><small id="timer">時間 0:00</small><small id="version">藍牙船槳測試 v43</small></div><button id="pause">Ⅱ 暫停</button></div><div class="row" style="align-items:end"><div class="panel count"><small>左側划槳</small><strong id="left">0</strong></div><div class="hint" id="hint">← / → 交替划槳</div><div id="bleLive" hidden><span id="bleHudState">藍牙船槳</span><strong id="bleHudAction">等待划槳</strong><span id="bleHudSpeed">— °/s</span><span id="bleHudDiagnostic">等待感測資料</span></div><div class="panel count"><small>右側划槳</small><strong id="right">0</strong></div></div></div><div id="toast" role="status"></div><div id="countdown" role="status"></div><div id="boostFX"></div><div id="overlay"><div class="menu"><div id="homeScreen"><div class="eyebrow">FOREST LAKE · 湖間漫遊</div><h1>湖間漫遊</h1><p>一起划向下一段風景</p><p class="control-help">請選擇操作方式</p><div class="control-choice" role="group" aria-label="選擇操作方式"><button type="button" id="chooseCamera" aria-pressed="true">📷 鏡頭偵測</button><button type="button" id="choosePaddle" aria-pressed="false">🛶 藍牙划槳</button></div><div id="cameraPanel"><p class="control-help">坐在鏡頭前，讓肩膀與雙手入鏡。</p><button type="button" id="cameraHomeButton" class="secondary">開啟鏡頭</button><p class="control-help" id="cameraHomeStatus" role="status" aria-live="polite">按開啟鏡頭，並允許瀏覽器使用鏡頭。</p></div><div id="blePanel" hidden><span class="ble-badge">無線船槳 · 連接 M5Stick</span><button id="bleConnect" type="button">連接藍牙船槳</button><p id="bleStatus" role="status" aria-live="polite">連接 Canoe-Paddle，即可直接開始探索。</p><div id="bleSetup" hidden><p class="ble-help" id="bleInstruction">固定好感測器後，先自然試划左右兩側，確認方向與計數。</p><div class="ble-grid"><button type="button" class="secondary" hidden id="bleLeft">錄製左划</button><button type="button" class="secondary" hidden id="bleRight">錄製右划</button><button type="button" class="secondary" hidden id="bleIgnore">左右互換</button><button type="button" class="secondary" id="bleReset">重置動作偵測</button></div><p class="ble-help">雙手握槳測試版：動作較輕時可把「有效划幅」往右調。若重新安裝後方向不準，可嘗試下方方向選項，再各划幾次確認。</p><label class="ble-test-label">感測器方向（測試） <select id="bleMount"><option value="0">方向 1：原本固定方式</option><option value="1">方向 2</option><option value="2">方向 3</option><option value="3">方向 4</option></select></label><p class="ble-help">更換選項後請先試左右各划；這是手動調整，無法保證適用所有安裝角度。</p><div id="bleReadyLine"></div><label class="ble-range">有效划幅（藍牙船槳） <input id="bleSensitivity" type="range" min="1" max="5" value="3"><output id="bleSensOut">20°</output></label><p class="ble-help" id="bleThreshold"></p><label class="ble-test-label">測試動作 <select id="bleGroup"><option value="free">自由划槳</option><option value="L5">左划 5 次</option><option value="R5">右划 5 次</option><option value="ALT10">左右交替 10 次</option></select></label><button id="bleExport" class="secondary" type="button" disabled>下載遊戲測試紀錄 CSV</button></div><button id="bleSkip" class="secondary" type="button" hidden>中斷藍牙、改用鍵盤／鏡頭</button></div><div class="homeButtons"><button id="start">開始探索</button><button id="openShop" class="secondary">船隻商店</button><button id="openSettings" class="secondary">遊戲設定</button></div><button id="finish" class="secondary" hidden>結束航程</button><div id="results"></div></div><div id="settingsScreen" hidden><button class="back" id="backSettings">‹ 返回</button><h2>遊戲設定</h2><div id="options"><label>難度 <select id="difficulty"><option value="easy">輕鬆</option><option value="normal">標準</option><option value="hard">挑戰</option></select></label><label>鏡頭模式 <select id="mode"><option value="motion">手腕動作偵測</option><option value="color">顏色追蹤</option></select></label><label>靈敏度 <input id="sens" type="range" min="1" max="5" value="4"><output id="sensV">4</output></label><label>轉向 <select id="steer"><option value="real">左划右轉</option><option value="intuitive">同側轉向</option></select></label><label>音效 <input id="sound" type="checkbox" checked></label><button id="camBtn">開啟鏡頭</button><p id="camStatus">坐在鏡頭前，讓肩膀和雙手都在畫面內。雙手向左或右下方模擬划槳。</p><button id="history">最近運動紀錄</button></div></div><div id="resultScreen" hidden><header class="result-hero"><div class="result-hero-text"><h2 id="resultTitle">抵達終點！</h2><p class="result-sub" id="resultSubtitle">這趟航程完成了</p></div><span class="result-hero-icon" aria-hidden="true">🛶</span></header><div class="result-content"><section aria-label="航程明細"><h3 class="result-section-title">航程明細</h3><div class="result-list" role="list"><div class="result-line important" role="listitem"><span>航程時間</span><strong id="resTime">0:00</strong></div><div class="result-line important" role="listitem"><span>左右對稱度</span><strong id="resSym">—</strong></div><div class="result-line" role="listitem"><span>通過航門</span><strong id="resGates">0 / 0</strong></div><div class="result-line" role="listitem"><span>本趟金幣</span><strong id="resCoins">0</strong></div><div class="result-line" role="listitem"><span>划槳次數</span><strong id="resTotal">0</strong></div><div class="result-line" role="listitem"><span>每分鐘划槳</span><strong id="resRate">0</strong></div><div class="result-line" role="listitem"><span>碰撞次數</span><strong id="resBumps">0</strong></div><div class="result-line" role="listitem"><span>加速次數</span><strong id="resBoost">0</strong></div></div></section><section class="result-balance" aria-label="左右划槳比例"><div class="result-label">左右划槳比例</div><div class="ratio-bar" aria-hidden="true"><div id="resLeftBar" class="ratio-left"></div><div id="resRightBar" class="ratio-right"></div></div><div class="ratio-numbers"><span id="resLeft">左 0 次</span><span id="resRight">右 0 次</span></div><p class="result-note">對稱度僅代表偵測到的次數，不代表肌力。</p></section></div><div class="result-actions"><button id="resultAgain">再划一次</button><button id="resultHome">主選單</button></div></div><div id="shopScreen" hidden><button class="back" id="backShop">‹ 返回</button><h2>船隻商店</h2><div id="wallet" aria-label="持有金幣"><span class="coin-icon" aria-hidden="true">★</span><span class="wallet-label">持有金幣</span><strong id="walletAmount">0</strong></div><div id="shopPreview"><canvas id="previewCanvas"></canvas></div><div class="boat-picker"><button type="button" id="prevBoat" aria-label="上一艘船">‹</button><div><small>選擇船型</small><div id="boatName"></div></div><button type="button" id="nextBoat" aria-label="下一艘船">›</button></div><label class="shoplabel" hidden>選擇船型 <select id="skin"><option value="wood">木頭小舟 · 免費</option><option value="raft">竹筏 · 80 金幣</option><option value="duck">黃色小鴨船 · 150 金幣</option><option value="swan">天鵝船 · 220 金幣</option><option value="dragon">龍舟 · 320 金幣</option></select></label><p id="shopStatus"></p><button id="buySkin">購買／使用船隻</button></div></div></div><div id="camBox" hidden><video id="vid" muted playsinline></video><div class="zone left"></div><div class="zone right"></div><div id="meterL"></div><div id="meterR"></div><div id="trackDot" hidden></div><div id="camLive">請在左右框內試划</div></div><div id="error">無法啟動 3D 場景。請確認瀏覽器支援 WebGL，並可連線至 CDN。</div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script><script type="module">
 import * as T from 'three';
 import {Water} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/objects/Water.js';
 const scene=new T.Scene();scene.background=new T.Color('#c3e8f2');scene.fog=new T.FogExp2('#c3e8f2',.0045);
@@ -91,13 +99,19 @@ if(hasBoost){const bx=lerp(px,x,.5),bz=lerp(pz,z,.5),bg=new T.Group();g.add(bg);
 for(let tries=0;rocks.length<c.rocks&&tries<600;tries++){let i=1+Math.floor(Math.random()*(gates.length-1)),a=gates[i-1],b=gates[i],t=range(.15,.85),z=lerp(a.z,b.z,t),radius=range(.9,1.4),x=clamp(lerp(a.x,b.x,t)+(Math.random()<.5?-1:1)*range(radius+3,radius+6),-RW+2.5,RW-2.5);if(gates.some(v=>Math.abs(v.z-z)<7)||coins.some(v=>Math.hypot(v.m.position.x-x,v.m.position.z-z)<radius+3)||boosts.some(v=>Math.hypot(v.x-x,v.z-z)<radius+4)||rocks.some(v=>Math.hypot(v.x-x,v.z-z)<4))continue;const m=mesh(rockGeos[rocks.length%rockGeos.length],rockMat,g,x,.12,z);m.scale.setScalar(radius);m.rotation.y=range(0,Math.PI*2);rocks.push({x,z,radius,m,last:-Infinity});}
 const fz=pz-30;for(let s of [-1,1])mesh(new T.CylinderGeometry(.35,.35,4,12),marker,g,s*10,2,fz);const banner=document.createElement('canvas');banner.width=2048;banner.height=288;const ctx=banner.getContext('2d');ctx.fillStyle='#163f3d';ctx.fillRect(0,0,2048,288);ctx.strokeStyle='#ffd36b';ctx.lineWidth=16;ctx.strokeRect(8,8,2032,272);ctx.fillStyle='#fff';ctx.font='900 210px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('終點',1024,150);const finishMap=new T.CanvasTexture(banner);finishMap.colorSpace=T.SRGBColorSpace;finishMap.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());mesh(new T.PlaneGeometry(20,2.8),new T.MeshBasicMaterial({map:finishMap,side:T.DoubleSide}),g,0,4,fz);
 course={g,gates,coins,rocks,boosts,fz};extendWorld(fz);}
-function begin(){if(counting)return;unlockAudio();if(!started){buildCourse();boat.position.set(0,0,0);speed=heading=yaw=vx=vz=dist=l=r=elapsed=earned=passed=next=bumps=boostCount=boost=stroke=0;pulses=[];$('#left').textContent=$('#right').textContent='0';$('#progressFill').style.width='0%';$('#progressBoat').style.left='5%';$('#progressPercent').textContent='0%';$('#courseProgress').setAttribute('aria-valuenow','0');$('#pace').textContent='划槳節奏：—';$('#results').textContent='';started=true;boat.rotation.y=0;updateWorld();resetDetection();$('#overlay').hidden=true;$('#finish').hidden=false;counting=true;let n=3;$('#countdown').textContent=n;$('#countdown').classList.add('on');tone(440);const timer=setInterval(()=>{n--;$('#countdown').textContent=n>0?n:'出發！';tone(n>0?440:880);if(n<=0){clearInterval(timer);counting=false;playing=true;setTimeout(()=>$('#countdown').classList.remove('on'),650)}},800);return;}playing=true;$('#overlay').hidden=true;$('#finish').hidden=false;}
-function endRun(finished=false){if(!started||counting)return;playing=false;started=false;keys.clear();wallet+=earned;persist();refreshWallet();const total=l+r,sym=total?Math.round(100-Math.abs(l-r)/total*100):0;const record={date:new Date().toLocaleDateString('zh-TW'),seconds:Math.round(elapsed),left:l,right:r,sym,coins:earned,gates:passed,bumps,boosts:boostCount};try{let h=JSON.parse(localStorage.getItem('paddle_away_hist')||'[]');h.unshift(record);localStorage.setItem('paddle_away_hist',JSON.stringify(h.slice(0,20)))}catch(e){}const sec=record.seconds;$('#resultTitle').textContent=finished?'抵達終點！':'今天辛苦了';$('#resultSubtitle').textContent=finished?'這趟航程完成了':'這趟航程已結束';$('#resTime').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');$('#resGates').textContent=passed+' / '+cfg().gates;$('#resCoins').textContent='+'+earned;$('#resTotal').textContent=total;$('#resRate').textContent=elapsed>0?Math.round(total*60/elapsed):0;$('#resSym').textContent=total?sym+'%':'—';$('#resBumps').textContent=bumps;$('#resBoost').textContent=boostCount;$('#resLeft').textContent='左 '+l+' 次';$('#resRight').textContent='右 '+r+' 次';const lp=total?l/total*100:50;$('#resLeftBar').style.width=lp+'%';$('#resRightBar').style.width=(100-lp)+'%';$('#finish').hidden=true;$('#difficulty').disabled=false;$('#overlay').hidden=false;showMenu('resultScreen');}
-$('#start').onclick=()=>{begin();$('#difficulty').disabled=true};$('#pause').onclick=()=>{if(!playing)return;playing=false;keys.clear();$('#overlay').hidden=false;$('#start').textContent='繼續探索'};$('#finish').onclick=()=>endRun(false);
-$('#sens').oninput=()=>{$('#sensV').textContent=$('#sens').value;resetDetection()};$('#history').onclick=()=>{showMenu('homeScreen');try{const h=JSON.parse(localStorage.getItem('paddle_away_hist')||'[]');$('#results').textContent=h.length?h.map(v=>v.date+'　'+v.seconds+' 秒　左 '+v.left+'／右 '+v.right+'　'+v.sym+'%').join('\n'):'尚無紀錄'}catch(e){}};
+function begin(){if(counting)return;if(!bleMayStart())return;bleResetMotion();if(bleWanted)bleEvent('game:start_or_resume');unlockAudio();if(!started){buildCourse();boat.position.set(0,0,0);speed=heading=yaw=vx=vz=dist=l=r=elapsed=earned=passed=next=bumps=boostCount=boost=stroke=0;pulses=[];$('#left').textContent=$('#right').textContent='0';$('#progressFill').style.width='0%';$('#progressBoat').style.left='5%';$('#progressPercent').textContent='0%';$('#courseProgress').setAttribute('aria-valuenow','0');$('#pace').textContent='划槳節奏：—';$('#results').textContent='';started=true;boat.rotation.y=0;updateWorld();resetDetection();$('#overlay').hidden=true;$('#finish').hidden=false;counting=true;let n=3;$('#countdown').textContent=n;$('#countdown').classList.add('on');tone(440);const timer=setInterval(()=>{n--;$('#countdown').textContent=n>0?n:'出發！';tone(n>0?440:880);if(n<=0){clearInterval(timer);counting=false;if(bleMayStart()){playing=true;if(!homeArmed)bleResetMotion();if(bleWanted)toast('自然試划，確認左右方向')}else{$('#overlay').hidden=false;$('#start').textContent='繼續探索'}setTimeout(()=>$('#countdown').classList.remove('on'),650)}},800);return;}playing=true;$('#overlay').hidden=true;$('#finish').hidden=false;}
+function endRun(finished=false){if(!started||counting)return;playing=false;started=false;keys.clear();wallet+=earned;persist();refreshWallet();const total=l+r,sym=total?Math.round(100-Math.abs(l-r)/total*100):0;const record={date:new Date().toLocaleDateString('zh-TW'),seconds:Math.round(elapsed),left:l,right:r,sym,coins:earned,gates:passed,bumps,boosts:boostCount};try{let h=JSON.parse(localStorage.getItem('paddle_away_hist')||localStorage.getItem('paddle_ble_trial_hist')||'[]');h.unshift(record);localStorage.setItem('paddle_away_hist',JSON.stringify(h.slice(0,20)))}catch(e){}const sec=record.seconds;$('#resultTitle').textContent=finished?'抵達終點！':'今天辛苦了';$('#resultSubtitle').textContent=finished?'這趟航程完成了':'這趟航程已結束';$('#resTime').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');$('#resGates').textContent=passed+' / '+cfg().gates;$('#resCoins').textContent='+'+earned;$('#resTotal').textContent=total;$('#resRate').textContent=elapsed>0?Math.round(total*60/elapsed):0;$('#resSym').textContent=total?sym+'%':'—';$('#resBumps').textContent=bumps;$('#resBoost').textContent=boostCount;$('#resLeft').textContent='左 '+l+' 次';$('#resRight').textContent='右 '+r+' 次';const lp=total?l/total*100:50;$('#resLeftBar').style.width=lp+'%';$('#resRightBar').style.width=(100-lp)+'%';$('#finish').hidden=true;$('#difficulty').disabled=false;$('#overlay').hidden=false;showMenu('resultScreen');}
+$('#start').onclick=async()=>{
+ if(controlMode==='camera'&&!D.ok){
+   $('#start').disabled=true;setCameraBusy(true);try{await $('#camBtn').onclick();}finally{$('#start').disabled=false;setCameraBusy(false);syncCameraHome();}
+   if(!D.ok){$('#cameraHomeStatus').textContent=$('#camStatus').textContent;return;}
+ }
+ begin();if(started)$('#difficulty').disabled=true;
+};$('#pause').onclick=()=>{if(!playing)return;playing=false;if(bleWanted)bleEvent('game:pause');keys.clear();$('#overlay').hidden=false;$('#start').textContent='繼續探索'};$('#finish').onclick=()=>endRun(false);
+$('#sens').oninput=()=>{$('#sensV').textContent=$('#sens').value;resetDetection()};$('#history').onclick=()=>{showMenu('homeScreen');try{const h=JSON.parse(localStorage.getItem('paddle_away_hist')||localStorage.getItem('paddle_ble_trial_hist')||'[]');$('#results').textContent=h.length?h.map(v=>v.date+'　'+v.seconds+' 秒　左 '+v.left+'／右 '+v.right+'　'+v.sym+'%').join('\n'):'尚無紀錄'}catch(e){}};
 const foamGeo=new T.RingGeometry(.78,1,48),foam=[];for(let i=0;i<100;i++){const m=new T.MeshBasicMaterial({color:0xe8ffff,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide});const o=mesh(foamGeo,m,scene);o.rotation.x=-Math.PI/2;o.visible=false;foam.push({o,age:99,life:1})}
 let cursor=0;function ripple(x,z,sx,sz,life,alpha){const p=foam[cursor++%foam.length];p.o.position.set(x,.027,z);p.o.scale.set(sx,sz,1);p.o.rotation.z=-heading;p.age=0;p.life=life;p.sx=sx;p.sz=sz;p.alpha=alpha;p.o.visible=true}
-function hit(s,strength=1){flashSide(s);if(!playing)return;$('#pace').textContent='划槳節奏：'+(strength<.9?'輕緩':strength<1.4?'適中':'較快');side=s;stroke=1;tone(140,.08,.035);pulses.push({dir:$('#steer').value==='real'?-s:s,s:clamp(strength,.65,2),t:0,d:.7});if(s<0)$('#left').textContent=++l;else $('#right').textContent=++r;boat.updateMatrixWorld(true);const p=boat.localToWorld(new T.Vector3(s*1.45,0,-.9));ripple(p.x,p.z,.30,.62,2.2,.65)}
+function hit(s,strength=1){flashSide(s);if(!playing)return;$('#pace').textContent='划槳節奏：'+(strength<.9?'輕緩':strength<1.5?'適中':'較快');side=s;stroke=1;tone(140,.08,.035);pulses.push({dir:$('#steer').value==='real'?-s:s,s:clamp(strength,.5,2),t:0,d:.7});if(s<0)$('#left').textContent=++l;else $('#right').textContent=++r;boat.updateMatrixWorld(true);const p=boat.localToWorld(new T.Vector3(s*1.45,0,-.9));ripple(p.x,p.z,.30,.62,2.2,.65)}
 const makeOriginalBoat=(()=>{const M=(color,opts={})=>new T.MeshStandardMaterial({color,...opts});const mesh=(geo,material)=>new T.Mesh(geo,material);const put=(p,o,x,y,z)=>{o.position.set(x,y,z);p.add(o);return o};
 const maskMat=new T.MeshBasicMaterial({colorWrite:false});
 function originalHull(len,wid,dep,col,rim){
@@ -152,17 +166,17 @@ function buildBoat(id){
  return g;
 }
 return buildBoat;})();
-let wallet=0,owned=['wood'],skin='wood';try{const saved=JSON.parse(localStorage.getItem('paddle_away_wallet')||'{}');wallet=Number(saved.wallet)||0;owned=Array.isArray(saved.owned)?saved.owned:['wood'];skin=saved.skin||'wood'}catch(e){}const skins={wood:[0,'木頭小舟'],raft:[80,'竹筏'],duck:[150,'黃色小鴨船'],swan:[220,'天鵝船'],dragon:[320,'龍舟']};if(!skins[skin])skin='wood';if(!owned.includes('wood'))owned.push('wood');function persist(){try{localStorage.setItem('paddle_away_wallet',JSON.stringify({wallet,owned,skin}))}catch(e){}}
+let wallet=0,owned=['wood'],skin='wood';try{const saved=JSON.parse(localStorage.getItem('paddle_away_wallet')||localStorage.getItem('paddle_ble_trial_wallet')||'{}');wallet=Number(saved.wallet)||0;owned=Array.isArray(saved.owned)?saved.owned:['wood'];skin=saved.skin||'wood'}catch(e){}const skins={wood:[0,'木頭小舟'],raft:[80,'竹筏'],duck:[150,'黃色小鴨船'],swan:[220,'天鵝船'],dragon:[320,'龍舟']};if(!skins[skin])skin='wood';if(!owned.includes('wood'))owned.push('wood');function persist(){try{localStorage.setItem('paddle_away_wallet',JSON.stringify({wallet,owned,skin}))}catch(e){}}
 let activeModel=null;function applyBoat(){originalBoatParts.forEach(o=>o.visible=skin==='wood');if(activeModel){boat.remove(activeModel);activeModel=null}if(skin!=='wood'){activeModel=makeOriginalBoat(skin);activeModel.position.set(0,.27,-1.1);boat.add(activeModel)}}
 const previewScene=new T.Scene();previewScene.add(new T.HemisphereLight(0xffffff,0x516857,2.3));const previewLight=new T.DirectionalLight(0xffe8c8,2.5);previewLight.position.set(3,7,6);previewScene.add(previewLight);const previewCamera=new T.PerspectiveCamera(40,1,.1,100);previewCamera.position.set(7,5,8);previewCamera.lookAt(0,.3,0);let previewRenderer=null,previewModel=null;try{previewRenderer=new T.WebGLRenderer({canvas:$('#previewCanvas'),antialias:true,alpha:true});previewRenderer.setPixelRatio(Math.min(devicePixelRatio,2))}catch(e){$('#shopStatus').textContent='立體預覽無法啟動'}
 function setPreview(k){$('#boatName').textContent=skins[k][1];if(previewModel)previewScene.remove(previewModel);previewModel=makeOriginalBoat(k);previewScene.add(previewModel);$('#shopStatus').textContent=owned.includes(k)?(skin===k?'使用中':'已擁有'):'🪙 '+skins[k][0]+' 金幣';}
 function refreshWallet(){$('#walletAmount').textContent=wallet.toLocaleString('zh-TW');$('#skin').value=skin;applyBoat();setPreview(skin)}refreshWallet();$('#buySkin').onclick=()=>{const k=$('#skin').value,cost=skins[k][0];if(!owned.includes(k)){if(wallet<cost){$('#shopStatus').textContent='還差 '+(cost-wallet)+' 枚金幣';return}wallet-=cost;owned.push(k)}skin=k;persist();refreshWallet();$('#shopStatus').textContent='已使用 '+skins[k][1]};$('#skin').onchange=()=>setPreview($('#skin').value);const boatIds=Object.keys(skins);function switchBoat(step){let i=boatIds.indexOf($('#skin').value);$('#skin').value=boatIds[(i+step+boatIds.length)%boatIds.length];setPreview($('#skin').value)}$('#prevBoat').onclick=()=>switchBoat(-1);$('#nextBoat').onclick=()=>switchBoat(1);
-function showMenu(id){for(const n of ['homeScreen','settingsScreen','shopScreen','resultScreen'])$('#'+n).hidden=n!==id;$('#overlay').classList.toggle('result-view',id==='resultScreen')}$('#resultAgain').onclick=()=>{showMenu('homeScreen');begin();$('#difficulty').disabled=true};$('#resultHome').onclick=()=>{$('#start').textContent='開始探索';$('#results').textContent='';showMenu('homeScreen')};$('#openShop').onclick=()=>showMenu('shopScreen');$('#openSettings').onclick=()=>showMenu('settingsScreen');$('#backShop').onclick=()=>showMenu('homeScreen');$('#backSettings').onclick=()=>showMenu('homeScreen');
+function showMenu(id){for(const n of ['homeScreen','settingsScreen','shopScreen','resultScreen'])$('#'+n).hidden=n!==id;$('#overlay').classList.toggle('result-view',id==='resultScreen')}$('#resultAgain').onclick=()=>{showMenu('homeScreen');begin();if(started)$('#difficulty').disabled=true};$('#resultHome').onclick=()=>{$('#start').textContent='開始探索';$('#results').textContent='';showMenu('homeScreen')};$('#openShop').onclick=()=>showMenu('shopScreen');$('#openSettings').onclick=()=>showMenu('settingsScreen');$('#backShop').onclick=()=>showMenu('homeScreen');$('#backSettings').onclick=()=>showMenu('homeScreen');
 let audio=null;function unlockAudio(){try{if(!audio)audio=new AudioContext();if(audio.state==='suspended')audio.resume()}catch(e){}}function tone(f,d=.14,v=.09){if(!audio||!$('#sound').checked||audio.state!=='running')return;const a=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;a.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);a.connect(g);g.connect(audio.destination);a.start(t);a.stop(t+d)}let toastId;function toast(msg,f=660){$('#toast').textContent=msg;$('#toast').classList.add('on');clearTimeout(toastId);toastId=setTimeout(()=>$('#toast').classList.remove('on'),1600);tone(f)}function flashSide(s){let id=s<0?'left':'right',el=$('#'+id).parentElement,z=$('#camBox .zone.'+id);el.classList.add('hit');z.classList.add('active');$('#camLive').textContent=s<0?'偵測到左側划槳':'偵測到右側划槳';clearTimeout(el.timer);el.timer=setTimeout(()=>{el.classList.remove('hit');z.classList.remove('active');$('#camLive').textContent='請在左右框內划槳'},260)}
-const keys=new Map();function keySide(k){return ['ArrowLeft','a','A'].includes(k)?-1:['ArrowRight','d','D'].includes(k)?1:0}addEventListener('keydown',e=>{const s=keySide(e.key);if(s){e.preventDefault();if(!keys.has(s)&&playing){keys.set(s,performance.now());hit(s)}}if(e.key==='Escape'&&playing)$('#pause').click()});addEventListener('keyup',e=>keys.delete(keySide(e.key)));addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{keys.clear();if(document.hidden&&playing)$('#pause').click()});$('#left').parentElement.onpointerdown=()=>hit(-1);$('#right').parentElement.onpointerdown=()=>hit(1);
+const keys=new Map();function keySide(k){return ['ArrowLeft','a','A'].includes(k)?-1:['ArrowRight','d','D'].includes(k)?1:0}addEventListener('keydown',e=>{const s=keySide(e.key);if(s&&!bleWanted){e.preventDefault();if(!keys.has(s)&&playing){keys.set(s,performance.now());hit(s)}}if(e.key==='Escape'&&playing)$('#pause').click()});addEventListener('keyup',e=>keys.delete(keySide(e.key)));addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{keys.clear();if(document.hidden&&playing)$('#pause').click()});$('#left').parentElement.onpointerdown=()=>{if(!bleWanted)hit(-1)};$('#right').parentElement.onpointerdown=()=>{if(!bleWanted)hit(1)};
 // Webcam: source v9 frame difference and hue-marker tracking, mirrored 64x48.
 const vid=$('#vid'),D={ok:false,prev:null,e:{L:0,R:0},armed:{L:true,R:true},last:{L:-Infinity,R:-Infinity},hue:null,hist:[],tick:0};const DW=80,DH=60,dcv=document.createElement('canvas');dcv.width=DW;dcv.height=DH;const dx=dcv.getContext('2d',{willReadFrequently:true});const sensF=()=>[.6,.85,1,1.4,1.9][+$('#sens').value-1];const resetDetection=()=>{D.prev=null;D.frames=[];D.hist=[];D.e={L:0,R:0};D.armed={L:true,R:true};D.last={L:-Infinity,R:-Infinity};poseReset();$('#trackDot').hidden=true};$('#mode').onchange=()=>{resetDetection();if(D.ok&&$('#mode').value==='motion')loadPose()};
-$('#camBtn').onclick=async()=>{if(D.ok){vid.srcObject.getTracks().forEach(t=>t.stop());vid.srcObject=null;D.ok=false;$('#camBox').hidden=true;$('#camBtn').textContent='開啟鏡頭';resetDetection();return}try{vid.srcObject=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});await vid.play();resetDetection();D.ok=true;$('#camBox').hidden=false;$('#camBtn').textContent='關閉鏡頭';$('#camStatus').textContent=$('#mode').value==='motion'?'鏡頭已開啟，正在載入手腕偵測…':'鏡頭已開啟，請點選槳葉顏色。';if($('#mode').value==='motion')loadPose()}catch(e){$('#camStatus').textContent='鏡頭無法開啟：'+e.name+'。請使用 HTTPS 網站並允許權限。'}};
+$('#camBtn').onclick=async()=>{if(controlMode==='paddle'&&!D.ok){$('#camStatus').textContent='目前使用藍牙船槳；請先回主選單中斷藍牙。';return}if(D.ok){vid.srcObject.getTracks().forEach(t=>t.stop());vid.srcObject=null;D.ok=false;$('#camBox').hidden=true;$('#camBtn').textContent='開啟鏡頭';resetDetection();return}try{vid.srcObject=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});await vid.play();resetDetection();D.ok=true;$('#camBox').hidden=false;$('#camBtn').textContent='關閉鏡頭';$('#camStatus').textContent=$('#mode').value==='motion'?'鏡頭已開啟，正在載入手腕偵測…':'鏡頭已開啟，請點選槳葉顏色。';if($('#mode').value==='motion')loadPose()}catch(e){$('#camStatus').textContent='鏡頭無法開啟：'+e.name+'。請使用 HTTPS 網站並允許權限。'}};
 function hsv(r,g,b){r/=255;g/=255;b/=255;let mx=Math.max(r,g,b),mn=Math.min(r,g,b),df=mx-mn,h=0;if(df){if(mx===r)h=((g-b)/df+6)%6;else if(mx===g)h=(b-r)/df+2;else h=(r-g)/df+4}return[h*60,mx?df/mx:0,mx]}
 let poseDetector=null,poseLoading=null,lastPoseVideo=-1,lastPoseTick=0,poseWorker=null,workerReady=false,workerBusy=false,poseGeneration=0;const poseTracks={15:{},16:{}};let lastPoseStroke=-Infinity;
 const workerSource=`let detector=null;let canvas=null,ctx=null;self.onmessage=async e=>{const m=e.data;if(m.type==='init'){try{const {FilesetResolver,PoseLandmarker}=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs');const files=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm');detector=await PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'CPU'},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});canvas=new OffscreenCanvas(320,240);ctx=canvas.getContext('2d');postMessage({type:'ready'})}catch(err){postMessage({type:'error',message:String(err)})}}else if(m.type==='frame'){try{ctx.drawImage(m.bitmap,0,0,320,240);m.bitmap.close();const result=detector.detectForVideo(canvas,m.timestamp);postMessage({type:'result',points:result.landmarks?.[0]||null,timestamp:m.timestamp,generation:m.generation})}catch(err){m.bitmap.close();postMessage({type:'error',message:String(err)})}}}`;
@@ -176,8 +190,369 @@ function detect(now){if(!D.ok||vid.readyState<2||now-D.tick<25)return;D.tick=now
 setInterval(()=>{try{detect(performance.now())}catch(e){$('#camLive').textContent='偵測暫時中斷';console.error(e)}},25);
 $('#camBox').onclick=e=>{if(!D.ok||$('#mode').value!=='color')return;const q=e.currentTarget.getBoundingClientRect(),x=clamp(Math.round((e.clientX-q.left)/q.width*DW),1,DW-2),y=clamp(Math.round((e.clientY-q.top)/q.height*DH),1,DH-2),d=dx.getImageData(x-1,y-1,3,3).data;let rr=0,gg=0,bb=0;for(let i=0;i<36;i+=4){rr+=d[i];gg+=d[i+1];bb+=d[i+2]}let [h,s]=hsv(rr/9,gg/9,bb/9);if(s<.3){$('#camStatus').textContent='顏色太淡，請選鮮豔槳葉標記';return}D.hue=h;resetDetection();$('#camStatus').textContent='已設定槳葉顏色';};
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+
+// Bluetooth paddle trial: same 18-byte protocol as existing M5StickC Plus firmware.
+const BLE_SERVICE='9b8c0001-75a8-4b45-a6f5-38fce870bb10', BLE_DATA='9b8c0002-75a8-4b45-a6f5-38fce870bb10';
+const BLE_NAMES={L:'左划',R:'右划',X:'換邊／抬槳'};
+let bleDevice=null,bleChar=null,bleWanted=false,bleConnecting=false,bleFlags=0,bleLast=0,bleSeq=null,bleCapture=null,bleHistory=[],bleSeg=null,bleBlock=0,bleRearm=0,bleLastSpeed=0,bleLastAction='等待划槳',bleSamples={L:null,R:null,X:null},bleMsg='',bleValley=null,bleLog=[],bleGroup='free',bleRecorded=0;
+let homeGravity=null,homeFrames=[],homeHold=0,homeArmed=true,homeAngle=180,idleNoise=1,motionAngle=0,lastMotionAngle=0,motionState='準備左划',motionNote='',bleDefault=true,learnedAxis=null,learning=null,bleProjected=0,blePackets=0,learnPreviousPeak=0;
+let bleProjectionAxis=null;
+const bleNorm=x=>Math.hypot(...x);
+function angleGoal(){return [35,27,20,16,12][bleSensitivity()-1]||20;}
+function defaultPaddleSamples(){const make=(sign,peak)=>({vec:[.02,.20,.60,1,.65,.20].flatMap(w=>[sign*w*.9997,0,sign*w*-.0232,0,.6,0]),peak});return {L:make(1,480),R:make(-1,410),X:null};}
+function bleParse(v){
+ if(v.byteLength!==18||v.getUint8(3)!==1)throw Error('控制器程式版本不符');
+ const g=[12,14,16].map(i=>v.getInt16(i,true)/10),a=[6,8,10].map(i=>v.getInt16(i,true)/1000);
+ return {seq:v.getUint16(0,true),flags:v.getUint8(2),a,g,speed:Math.hypot(...g)};
+}
+function bleFeature(frames,k=-1){
+ if(!frames.length)return null;
+ if(k<0)k=frames.reduce((best,s,i)=>s.speed>frames[best].speed?i:best,0);
+ const peak=frames[k].speed,scale=Math.max(peak,8),vec=[];
+ for(let offset=-12;offset<=8;offset+=4){
+   const s=frames[clamp(k+offset,0,frames.length-1)],an=Math.max(1,Math.hypot(...s.a));
+   for(let j=0;j<3;j++)vec.push(s.g[j]/scale);
+   for(let j=0;j<3;j++)vec.push(s.a[j]/an*.6);
+ }
+ return {vec,peak,k};
+}
+function bleDistance(x,y){return Math.sqrt(x.vec.reduce((s,v,i)=>s+(v-y.vec[i])**2,0)/x.vec.length)}
+function bleClassify(f,samples){
+ const rank=Object.entries(samples).filter(([k,v])=>v).map(([k,v])=>({label:k,d:bleDistance(f,v)})).sort((a,b)=>a.d-b.d);
+ if(rank.length<2||rank[0].d>.38||rank[1].d-rank[0].d<.035)return null;
+ return rank[0].label;
+}
+function bleValidExamples(){return !!(bleSamples.L&&bleSamples.R&&bleDistance(bleSamples.L,bleSamples.R)>=.095&&directionAxis())}
+function bleLiveReady(){return !!bleDevice?.gatt?.connected&&!!(bleFlags&1)&&performance.now()-bleLast<1000}
+let controlMode='camera';
+function bleMayStart(){
+ if(controlMode==='camera'){
+   if(D.ok)return true;
+   $('#overlay').hidden=false;showMenu('homeScreen');$('#cameraHomeStatus').textContent='請先開啟鏡頭並允許使用權限。';return false;
+ }
+ if(!bleWanted){$('#overlay').hidden=false;showMenu('homeScreen');bleMsg='請先連接藍牙船槳。';bleUpdateUI();return false;}
+ if(bleLiveReady()&&bleValidExamples()&&!bleCapture)return true;
+ $('#overlay').hidden=false;showMenu('homeScreen');
+ bleMsg=!bleLiveReady()?'請重新連接船槳，等待感測器校正完成。':'請先完成遊戲內左右快速校正。';bleUpdateUI();return false;
+}
+function bleResetMotion(){handV43={samples:[],gyro:[],active:false,fired:false,angle:0,peak:0,peakTime:0,reference:0,last:-1e9};handheldAccel=[];bleHistory=[];bleSeg=null;bleBlock=0;bleRearm=0;bleValley=null;homeGravity=null;homeFrames=[];homeHold=0;homeArmed=true;homeAngle=180;motionAngle=0;motionState=bleDefault&&!learnedAxis?'準備左划':'待命';motionNote='';bleLastAction=bleDefault&&!learnedAxis?'保持相同握法開始划槳':'可以開始划槳';learning=null;bleProjected=0;}
+function bleLoad(){
+ bleSamples=defaultPaddleSamples();bleDefault=true;learnedAxis=null;
+ try{const saved=JSON.parse(localStorage.getItem('canoe_game_ble_v43_profile')||'null');
+ if(saved){for(const k of ['L','R']){const v=saved.samples?.[k];if(v&&Array.isArray(v.vec)&&v.vec.length===36&&v.vec.every(Number.isFinite)&&Number.isFinite(v.peak)&&v.peak>0)bleSamples[k]=v;}bleDefault=!!saved.default;if(!bleDefault&&!bleValidExamples()){bleSamples=defaultPaddleSamples();bleDefault=true;}}
+ }catch(e){}
+}
+function bleSave(){try{localStorage.setItem('canoe_game_ble_v43_profile',JSON.stringify({samples:bleSamples,default:bleDefault}));}catch(e){}}
+function bleUpdateUI(){
+ const linked=!!bleDevice?.gatt?.connected,ready=bleLiveReady(),usable=bleValidExamples();
+ $('#chooseCamera').disabled=bleConnecting||cameraBusy;$('#choosePaddle').disabled=bleConnecting||cameraBusy;$('#bleConnect').disabled=bleConnecting||linked;$('#bleConnect').textContent=bleConnecting?'正在連線…':linked?'船槳已連線':'連接藍牙船槳';
+ $('#bleSkip').hidden=!bleWanted&&!linked;$('#bleSetup').hidden=!bleWanted&&!linked;
+ for(const [id,k] of [['bleLeft','L'],['bleRight','R']]){
+   const b=$('#'+id);b.disabled=!ready||!!bleCapture;b.textContent=(bleSamples[k]?'重錄':'錄製')+BLE_NAMES[k]+(k==='X'?'（選用）':bleSamples[k]?' ✓':'');b.classList.toggle('done',!!bleSamples[k]);
+ }
+ $('#bleReset').disabled=!!bleCapture;$('#bleIgnore').disabled=!!bleCapture||(bleDefault&&!learnedAxis);
+ $('#bleReadyLine').textContent=usable?(bleDefault?(learnedAxis?'已學習目前方向，可連續划槳。':'保持感測器固定，試划確認左右方向。'):'方向校正完成，可開始探索。'):bleSamples.L&&bleSamples.R?'左右動作太相似，請重錄其中一側。':'各錄一次一般速度的左划與右划。';
+ const t=performance.now();
+ let message=bleMsg; if(bleCapture){message=t<bleCapture.start?'準備 '+Math.ceil((bleCapture.start-t)/1000)+' 秒，保持起點姿勢。':'現在做一次 '+BLE_NAMES[bleCapture.label]+'，停在終點 · '+Math.max(0,Math.ceil((bleCapture.end-t)/1000))+' 秒';}
+ else if(linked&&!ready)message=(bleFlags&4)?'裝置校正失敗：放穩後按正面 A 鍵。':(bleFlags&2)?'裝置零點校正中，請保持靜止。':'等待即時感測資料…';
+ else if(!message)message=ready?(usable?'已連線，可以開始遊戲。':'已連線，請完成左右快速校正。'):'連接 Canoe-Paddle，即可直接開始探索。';
+ $('#bleSensOut').textContent=angleGoal()+'°';$('#bleThreshold').textContent='划槳幅度門檻 '+angleGoal()+'°；往右調可偵測較小幅度。';$('#bleExport').disabled=bleLog.length===0;
+ if($('#bleStatus').textContent!==message)$('#bleStatus').textContent=message;
+ if(controlMode==='camera'&&D.ok)syncCameraHome();
+ $('#bleLive').hidden=!bleWanted||!playing;$('#bleHudState').textContent=ready?'藍牙船槳已連線':'無線資料中斷';$('#bleHudAction').textContent=bleLastAction;$('#bleHudSpeed').textContent=(bleLastSpeed<3?0:Math.round(bleLastSpeed))+' °/s';$('#bleHudDiagnostic').textContent=motionState+' · '+Math.round(motionAngle)+'° / '+angleGoal()+'°';
+}
+async function bleConnect(){
+ if(bleConnecting)return;
+ if(!navigator.bluetooth||!window.isSecureContext){bleMsg='目前瀏覽器不支援藍牙。請用電腦版 Chrome 或 Edge 開啟此 HTTPS 網頁。';bleUpdateUI();return;}
+ bleConnecting=true;bleMsg='搜尋 Canoe-Paddle…';bleUpdateUI();
+ try{
+   bleDevice=await navigator.bluetooth.requestDevice({filters:[{name:'Canoe-Paddle'},{services:[BLE_SERVICE]}],optionalServices:[BLE_SERVICE]});
+   bleDevice.addEventListener('gattserverdisconnected',bleDisconnected);
+   const server=await bleDevice.gatt.connect(),service=await server.getPrimaryService(BLE_SERVICE);
+   bleChar=await service.getCharacteristic(BLE_DATA);bleFlags=0;bleLast=0;bleSeq=null;blePackets=0;learnedAxis=null;bleProjectionAxis=null;bleResetMotion();
+   bleChar.addEventListener('characteristicvaluechanged',bleReceive);
+   await bleChar.startNotifications();bleWanted=true;keys.clear();
+   if(D.ok){vid.srcObject?.getTracks().forEach(t=>t.stop());vid.srcObject=null;D.ok=false;$('#camBox').hidden=true;$('#camBtn').textContent='開啟鏡頭';resetDetection();}
+   bleMsg=bleValidExamples()?'已連線。按開始探索後，先自然試划確認方向。':'已連線，請錄製左划和右划。';
+ }catch(e){
+   if(bleChar)bleChar.removeEventListener('characteristicvaluechanged',bleReceive);
+   if(bleDevice){bleDevice.removeEventListener('gattserverdisconnected',bleDisconnected);if(bleDevice.gatt.connected)bleDevice.gatt.disconnect();}
+   bleChar=null;bleDevice=null;bleMsg='無法連線：'+e.message+'。請先關閉其他船槳測試分頁的藍牙。';
+ }finally{bleConnecting=false;bleUpdateUI();}
+}
+function blePause(reason){
+ if(bleWanted&&playing){$('#pause').click();showMenu('homeScreen');bleMsg=reason;}
+ bleResetMotion();
+}
+function bleDisconnected(){
+ if(bleChar)bleChar.removeEventListener('characteristicvaluechanged',bleReceive);
+ if(bleDevice)bleDevice.removeEventListener('gattserverdisconnected',bleDisconnected);
+ bleChar=null;bleDevice=null;bleLast=0;bleFlags=0;bleCapture=null;blePause('藍牙中斷，遊戲已暫停。請重新連線。');
+ bleMsg='船槳已中斷，請重新連接或改用鍵盤／鏡頭。';bleUpdateUI();
+}
+function bleSkip(){
+ bleWanted=false;bleCapture=null;bleResetMotion();
+ if(bleChar)bleChar.removeEventListener('characteristicvaluechanged',bleReceive);
+ if(bleDevice){bleDevice.removeEventListener('gattserverdisconnected',bleDisconnected);if(bleDevice.gatt.connected)bleDevice.gatt.disconnect();}
+ bleDevice=null;bleChar=null;bleLast=0;bleFlags=0;bleMsg='目前使用鍵盤／鏡頭，可開始探索。';bleUpdateUI();
+}
+function bleRecord(k){
+ if(!bleLiveReady()||bleCapture)return;
+ bleCapture={label:k,start:performance.now()+2000,end:performance.now()+5000,frames:[]};bleResetMotion();bleMsg='';bleUpdateUI();
+}
+function bleFinishCapture(c){
+ bleCapture=null;const f=bleFeature(c.frames);bleResetMotion();
+ if(!f||c.frames.length<60||f.peak<15||f.k<12||f.k>c.frames.length-9||c.frames.filter(s=>s.speed>f.peak*.30).length<5){bleMsg='未錄到完整划動，請等倒數結束再划一次，然後停住。';bleUpdateUI();return}
+ bleSamples[c.label]={vec:f.vec,peak:f.peak};bleDefault=false;learnedAxis=null;bleSave();bleEvent('sample:'+c.label,performance.now(),f.peak.toFixed(1));
+ bleMsg=BLE_NAMES[c.label]+'錄製完成。'+(bleValidExamples()?' 可開始探索。':bleSamples.L&&bleSamples.R?' 左右動作太相似，請保持握法再重錄。':' 請錄製另一側。');bleUpdateUI();
+}
+function bleSensitivity(){return +( $('#bleSensitivity').value || 3);}
+function bleFloor(){
+ const normal=Math.min(bleSamples.L?.peak||80,bleSamples.R?.peak||80),i=bleSensitivity()-1;
+ const factor=[.12,.085,.06,.04,.025][i]||.025;
+ const floor=[13,11,9,7,5.5][i]||5.5,ceiling=[55,42,32,24,16][i]||16;
+ return clamp(normal*factor,floor,ceiling);
+}
+// Compare current signed rotational direction against multiple phases of
+// the calibration sample. Use acceleration as a supplementary cue so
+// a slow version of a demonstrated gesture can still be recognized.
+function blePhaseScore(frames,example){
+ const recent=frames.slice(-4).filter(s=>s.speed>2);if(!recent.length)return Infinity;
+ let g=[0,0,0],a=[0,0,0],sum=0;
+ for(const s of recent){const w=Math.max(s.speed,1);sum+=w;const gn=Math.max(s.speed,1),an=Math.max(1,Math.hypot(...s.a));for(let j=0;j<3;j++){g[j]+=s.g[j]/gn*w;a[j]+=s.a[j]/an*w;}}
+ const gn=Math.max(.01,Math.hypot(...g));g=g.map(x=>x/gn);a=a.map(x=>x/sum);
+ let best=Infinity;
+ for(let i=1;i<=4;i++){
+   const off=i*6,ref=example.vec.slice(off,off+3),n=Math.hypot(...ref);
+   if(n<.23)continue;
+   const dot=clamp(g.reduce((v,x,j)=>v+x*ref[j]/n,0),-1,1);
+   const ad=Math.sqrt(a.reduce((v,x,j)=>v+(x-example.vec[off+3+j]/.6)**2,0)/3);
+   const score=(1-dot)*.62+ad*.22+Math.abs(i-3)*.025;
+   best=Math.min(best,score);
+ }
+ return best;
+}
+function bleOnlineClassify(frames,samples,sens=5){
+ const rank=Object.entries(samples).filter(([k,v])=>v).map(([label,v])=>({label,d:blePhaseScore(frames,v)})).sort((a,b)=>a.d-b.d);
+ const max=[.36,.40,.45,.49,.55][sens-1],margin=[.115,.10,.085,.064,.048][sens-1];
+ if(rank.length<2||!Number.isFinite(rank[0].d)||rank[0].d>max||rank[1].d-rank[0].d<margin)return {label:null,d:rank[0]?.d??Infinity,margin:rank.length>1?rank[1].d-rank[0].d:0};
+ return {label:rank[0].label,d:rank[0].d,margin:rank[1].d-rank[0].d};
+}
+function bleLogRow(values){bleLog.push(values);if(bleLog.length>30000)bleLog.splice(0,1000);}
+function bleEvent(label,t=performance.now(),speed=0,score='',margin='',angle=motionAngle){bleLogRow([Math.round(t),'event','','','','','','','','',label,speed,bleGroup,bleSensitivity(),bleFloor().toFixed(1),score,margin,'',Number(angle).toFixed(1),angleGoal(),motionState]);}
+function bleCloseSegment(t,speed){
+ if(bleSeg?.triggered&&(bleSeg.label==='L'||bleSeg.label==='R'))bleEvent('peak:'+bleSeg.label,t,bleSeg.peak.toFixed(1));
+ bleSeg=null;bleBlock=t+45;bleValley={min:speed};
+}
+function bleStrength(side,peak){return .5+1.45*clamp((peak-100)/360,0,1);}
+function blePace(strength){return strength<.9?'輕緩':strength<1.5?'適中':'較快';}
+function bleFire(seg,side,t,decision){
+ const strength=bleStrength(side,seg.peak);
+ seg.triggered=true;seg.label=side;seg.firedAt=t;seg.strength=strength;
+ hit(side==='L'?-1:1,strength);
+ seg.pulse=pulses[pulses.length-1];
+ bleLastAction=BLE_NAMES[side]+' · '+blePace(strength);
+ bleEvent('detected:'+side,t,seg.peak.toFixed(1),Number.isFinite(decision.d)?decision.d.toFixed(3):'',Number.isFinite(decision.margin)?decision.margin.toFixed(3):'');
+}
+function directionAxis(){
+ const mean=ex=>{
+   if(!ex)return null;
+   let x=0,z=0;
+   for(let i=0;i<=3;i++){x+=ex.vec[i*6];z+=ex.vec[i*6+2];}
+   const n=Math.hypot(x,z);return n>.1?[x/n,z/n]:null;
+ };
+ const l=mean(bleSamples.L),r=mean(bleSamples.R);
+ if(!l||!r)return null;
+ const x=l[0]-r[0],z=l[1]-r[1],n=Math.hypot(x,z);
+ return n>=.7?[x/n,z/n]:null;
+}
+// A stationary gravity reference is needed at initial start only.
+// After a stroke, recovery is recognized dynamically rather than forcing a pause.
+function checkHome(s){
+ const an=bleNorm(s.a),quiet=an>=.8&&an<=1.2&&s.speed<=Math.max(10,idleNoise+5);
+ const unit=an>.1?s.a.map(v=>v/an):[0,0,0];
+ if(!homeGravity){
+   homeFrames=quiet?[...homeFrames,unit]:[];
+   if(homeFrames.length>=8){
+     const avg=[0,1,2].map(i=>homeFrames.reduce((sum,v)=>sum+v[i],0)/homeFrames.length),n=bleNorm(avg);
+     homeGravity=avg.map(v=>v/n);homeFrames=[];homeAngle=0;homeHold=15;
+     bleEvent('home:captured',s.t??performance.now());
+   }else{homeAngle=180;homeHold=0;}
+ }else{
+   homeAngle=Math.acos(clamp(homeGravity.reduce((sum,v,i)=>sum+v*unit[i],0),-1,1))*180/Math.PI;
+   homeHold=quiet&&homeAngle<=17?Math.min(15,homeHold+1):0;
+ }
+ return homeHold>=15;
+}
+function strokeReset(t){
+ if(bleSeg)lastMotionAngle=bleSeg.peakPos;
+ bleSeg=null;bleBlock=0;bleHistory=[];motionAngle=0;homeArmed=true;motionState='待命';motionNote='可以直接開始下一划';
+}
+function finishStroke(z,t,reason){
+ if(z.label)bleEvent('peak:'+z.label,t,z.peak.toFixed(1),'','',z.peakPos);
+ bleEvent('rearm:'+reason,t,'','','',z.peakPos);
+ strokeReset(t);
+}
+let handheldAccel=[];
+function newStroke(sign,amount,s,t){
+ const z={gxIntegral:sign*amount*(bleDefault?(learnedAxis?.[0]||0):(directionAxis()?.[0]||0)),sign,pos:Math.max(0,amount),peakPos:Math.max(0,amount),maxAngle:Math.max(0,amount),peak:s.speed,active:1,start:t,phase:'out',minReturn:Infinity,label:null,quiet:0};
+ bleSeg=z;motionAngle=z.pos;bleEvent('motion:start',t,s.speed.toFixed(1));return z;
+}
+function countIfReady(z,t,goal){
+ if(!z.label&&z.phase==='out'&&z.pos>=goal&&z.active>=2){
+   // Experimental handheld profile from the user's labelled recording.
+   // Reject the opposite rotational half-cycle and ambiguous posture.
+   if(z.gxIntegral > -8)return;
+   const recent=handheldAccel.filter(v=>t-v.t<=300).map(v=>v.x).sort((a,b)=>a-b);
+   if(recent.length<4)return;
+   const ax=recent[Math.floor(recent.length/2)];
+   if(Math.abs(ax)<.12){bleLastAction='左右姿態不明，請保持握法';return;}
+   const side=ax<0?'L':'R';
+   bleFire(z,side,t,{d:ax,margin:Math.abs(ax)});
+   bleEvent('angle:'+side,t,'','','',z.pos);
+ }
+}
+// Learn the actual lateral rotation axis from the first clear left stroke,
+// without assuming the previous sensor installation or requiring a still pose.
+function learnDirection(s,t,goal){
+ const dt=s.dt||.02,gx=s.g[0],gz=s.g[2],cross=Math.hypot(gx,gz);
+ bleProjected=cross;
+ if(!learning){
+   motionState='準備左划';
+   bleLastAction='保持相同握法開始划槳';
+   if(cross<18){if(s.speed>40)bleLastAction='請左右傾斜船槳，不只轉動槳桿';return;}
+   learning={x:0,z:0,travel:0,peak:0,magPeak:0,active:0,quiet:0,returning:false,start:t};
+ }
+ const z=learning;
+ z.x+=gx*dt;z.z+=gz*dt;z.travel+=cross*dt;
+ z.peak=Math.max(z.peak,s.speed);
+ if(cross>=10)z.active++;
+ const mag=Math.hypot(z.x,z.z);
+ motionAngle=mag;
+ z.quiet=cross<8?z.quiet+1:0;
+ if(z.magPeak>=8&&mag<z.magPeak-Math.max(4,z.magPeak*.12)){
+   // Restart an uncounted, reversed candidate instead of getting stuck
+   // waiting for perfect return. Its return still needs a full stroke arc.
+   learning=cross>=18?{x:gx*dt,z:gz*dt,travel:cross*dt,peak:s.speed,magPeak:cross*dt,active:1,quiet:0,start:t}:null;
+   motionAngle=learning?.magPeak||0;motionState='準備左划';bleLastAction='回正後大幅左划';return;
+ }
+ z.magPeak=Math.max(z.magPeak,mag);
+ motionState='學習左划方向';bleLastAction='第一次左划 '+Math.round(mag)+'°';
+ if(mag>=goal&&z.active>=4&&mag/Math.max(z.travel,1)>=.65){
+   learnedAxis=[z.x/mag,z.z/mag];bleProjectionAxis=learnedAxis.slice();bleEvent('auto:axis',t,z.peak.toFixed(1),learnedAxis[0].toFixed(3),learnedAxis[1].toFixed(3),mag);
+   const st=newStroke(1,mag,s,t);st.active=z.active;st.peak=z.peak;st.peakPos=mag;countIfReady(st,t,goal);
+   learning=null;motionState='已學習 · 左划';bleLastAction='左划 · 方向已學習';
+   return;
+ }
+ if(z.quiet>=6||t-z.start>2500){learning=null;motionAngle=0;motionState='準備左划';}
+}
+// Experimental hand-held detector, tested against two labelled recordings.
+// The assumed sensor orientation is specific to those recordings.
+function v43Transform(s,mode){
+ const a=s.a,g=s.g;
+ switch(mode){
+ case 1:return {...s,a:[-a[1],a[0],a[2]],g:[-g[1],g[0],g[2]]};
+ case 2:return {...s,a:[-a[0],-a[1],a[2]],g:[-g[0],-g[1],g[2]]};
+ case 3:return {...s,a:[a[1],-a[0],a[2]],g:[g[1],-g[0],g[2]]};
+ default:return s;
+ }
+}
+let handV43={samples:[],gyro:[],active:false,fired:false,angle:0,peak:0,peakTime:0,reference:0,last:-1e9};
+function v43Median(values){
+ if(!values.length)return NaN;
+ values.sort((a,b)=>a-b);const i=Math.floor(values.length/2);
+ return values.length%2?values[i]:(values[i-1]+values[i])/2;
+}
+function v43TryStroke(h,t){
+ if(!h.active||h.fired||t-h.peakTime>300||h.angle<angleGoal()||h.peak<Math.max([140,100,65,45,30][bleSensitivity()-1],Math.min(60,h.reference*.20))||t-h.last<=400)return;
+ const near=h.samples.filter(v=>t-v.t<=100);
+ const before=h.samples.filter(v=>t-v.t<=300);
+ const y=v43Median(near.map(v=>v.y)),ax=v43Median(before.map(v=>v.x));
+ let side=null,method='';
+ const gyroReady=Number.isFinite(y)&&Math.abs(y)>=[90,80,70,50,35][bleSensitivity()-1];
+ const accelReady=Number.isFinite(ax)&&Math.abs(ax)>=[.20,.18,.16,.14,.12][bleSensitivity()-1];
+ const conflict=gyroReady&&accelReady&&Math.sign(y)!==Math.sign(ax);
+ if(conflict&&h.uncertainSince==null){h.uncertainSince=t;bleEvent('direction:uncertain',t,h.peak.toFixed(1),y.toFixed(1),ax.toFixed(3));}
+ if(h.uncertainSince!=null&&t-h.uncertainSince<80){bleLastAction='正在確認方向';return;}
+ if(conflict){bleLastAction='方向不明，未計次';return;}
+ if(gyroReady){side=y<0?'L':'R';method='gyro-y';}
+ else if(accelReady){side=ax<0?'L':'R';method='accel-x';}
+ if(!side){bleLastAction='左右不明，請維持槳的固定方式';return;}
+ const seg={peak:h.peak};bleFire(seg,side,t,{d:y,margin:ax});
+ h.fired=true;h.last=t;h.segment=seg;h.side=side;bleEvent('direction:'+method,t,h.peak.toFixed(1),Number.isFinite(y)?y.toFixed(1):'',Number.isFinite(ax)?ax.toFixed(3):'',h.angle);
+}
+function bleMotion(s,t){
+ const h=handV43,dt=s.dt||.02;
+ h.samples.push({t,x:s.a[0],y:s.g[1]});h.samples=h.samples.filter(v=>t-v.t<=1500);
+ h.gyro.push(s.g[0]);if(h.gyro.length>3)h.gyro.shift();
+ const gx=h.gyro.reduce((a,b)=>a+b,0)/h.gyro.length;bleProjected=gx;
+ if(gx>-[36,30,25,18,12][bleSensitivity()-1]*.3){
+   v43TryStroke(h,t);
+   if(h.active&&h.fired){h.reference=h.reference?h.reference*.5+h.peak*.5:h.peak;bleEvent('power:final:'+h.side,t,h.peak.toFixed(1),bleStrength(h.side,h.peak).toFixed(2));}
+   h.active=false;h.fired=false;h.angle=0;h.peak=0;h.uncertainSince=null;
+ }
+ if(gx<-[36,30,25,18,12][bleSensitivity()-1]){
+   if(!h.active){h.active=true;h.angle=0;h.peak=0;h.fired=false;h.uncertainSince=null;}
+   h.angle+=-gx*dt;
+   if(-gx>h.peak){h.peak=-gx;h.peakTime=t;}
+ }
+ if(h.active)v43TryStroke(h,t);
+ if(h.active&&h.fired&&h.segment?.pulse&&pulses.includes(h.segment.pulse)){
+   const power=bleStrength(h.side,h.peak);h.segment.pulse.s=power;bleLastAction=BLE_NAMES[h.side]+' · '+blePace(power);$('#pace').textContent='划槳節奏：'+blePace(power);
+ }
+ motionAngle=h.angle;motionState=h.fired?'已計 1 次':h.active?'判斷划槳':'待命';
+ motionNote=h.fired?'等待回槳':'以目前固定方式持槳';
+}
+function bleReceive(e){
+ let s;try{s=bleParse(e.target.value)}catch(err){bleMsg=err.message;blePause(bleMsg);return;}
+ const t=performance.now(),gap=bleLast?t-bleLast:0,delta=bleSeq===null?1:(s.seq-bleSeq+65536)%65536;bleLast=t;bleSeq=s.seq;bleFlags=s.flags;bleLastSpeed=s.speed;
+ if(delta===0)return;blePackets++;
+ if(gap>500||delta>15){bleResetMotion();if(bleCapture){bleCapture=null;bleMsg='資料中斷，請重新錄製。';}}
+ if(!(s.flags&1)){if(bleCapture){bleCapture=null;bleMsg='請完成裝置零點校正後再錄製。'}blePause('裝置正在校正，遊戲已暫停。');return;}
+ if(bleWanted&&(playing||bleCapture))bleLogRow([Math.round(t),'imu',s.seq,s.flags,...s.a.map(n=>n.toFixed(3)),...s.g.map(n=>n.toFixed(1)),playing?'game':'calibration:'+bleCapture.label,s.speed.toFixed(1),bleGroup,bleSensitivity(),bleFloor().toFixed(1),'','','',motionAngle.toFixed(1),angleGoal(),motionState]);
+ if(bleCapture){if(t>=bleCapture.start&&t<=bleCapture.end)bleCapture.frames.push(s);else if(t>bleCapture.end)bleFinishCapture(bleCapture);return;}
+ if(!bleWanted||!bleValidExamples())return;
+ s.dt=.02*Math.max(1,Math.min(3,delta));s.t=t;
+ if(!playing){if(counting){checkHome(s);homeArmed=true;bleLastAction=bleDefault&&!learnedAxis?'保持相同握法開始划槳':'已就緒，開始划槳';}return;}
+ bleMotion(v43Transform(s,Number($('#bleMount').value)||0),t);
+}
+let cameraBusy=false;
+function setCameraBusy(busy){cameraBusy=busy;$('#start').disabled=busy;$('#chooseCamera').disabled=busy;$('#choosePaddle').disabled=busy;$('#cameraHomeButton').disabled=busy;}
+function syncCameraHome(){
+ $('#cameraHomeButton').textContent=D.ok?'關閉鏡頭':'開啟鏡頭';
+ $('#cameraHomeStatus').textContent=D.ok?$('#camStatus').textContent:($('#camStatus').textContent.startsWith('鏡頭無法開啟')?$('#camStatus').textContent:'按開啟鏡頭，並允許瀏覽器使用鏡頭。');
+}
+function selectControl(mode){
+ if(bleConnecting||cameraBusy)return;
+ if(mode==='camera'){
+   if(bleWanted||bleDevice)bleSkip();
+ }else if(D.ok){
+   vid.srcObject?.getTracks().forEach(t=>t.stop());vid.srcObject=null;D.ok=false;$('#camBox').hidden=true;$('#camBtn').textContent='開啟鏡頭';resetDetection();syncCameraHome();
+ }
+ controlMode=mode;keys.clear();
+ $('#cameraPanel').hidden=mode!=='camera';$('#blePanel').hidden=mode!=='paddle';
+ $('#chooseCamera').setAttribute('aria-pressed',String(mode==='camera'));
+ $('#choosePaddle').setAttribute('aria-pressed',String(mode==='paddle'));
+}
+bleLoad();
+$('#chooseCamera').onclick=()=>selectControl('camera');$('#choosePaddle').onclick=()=>selectControl('paddle');
+$('#cameraHomeButton').onclick=async()=>{if(controlMode!=='camera')return;setCameraBusy(true);try{await $('#camBtn').onclick();}finally{setCameraBusy(false);syncCameraHome();}};
+$('#bleConnect').onclick=bleConnect;$('#bleSkip').onclick=()=>selectControl('camera');
+$('#bleLeft').onclick=()=>bleRecord('L');$('#bleRight').onclick=()=>bleRecord('R');$('#bleIgnore').onclick=()=>{if(bleDefault&&learnedAxis){learnedAxis=learnedAxis.map(v=>-v);bleProjectionAxis=learnedAxis.slice();}else{[bleSamples.L,bleSamples.R]=[bleSamples.R,bleSamples.L];bleDefault=false;bleSave();}bleResetMotion();bleMsg='已互換左右方向，可繼續。';bleUpdateUI();};
+$('#bleSensitivity').oninput=()=>{try{localStorage.setItem('canoe_game_ble_v43_sensitivity',$('#bleSensitivity').value)}catch(e){}bleEvent('sensitivity');bleResetMotion();bleUpdateUI();};
+try{const m=localStorage.getItem('canoe_game_ble_v43_mount')??localStorage.getItem('canoe_game_ble_v42_mount')??localStorage.getItem('canoe_game_ble_v41_mount');if(['0','1','2','3'].includes(m))$('#bleMount').value=m;}catch(e){}
+$('#bleMount').onchange=()=>{try{localStorage.setItem('canoe_game_ble_v43_mount',$('#bleMount').value)}catch(e){}bleResetMotion();bleEvent('mount:'+$('#bleMount').value);bleMsg='已切換感測器方向，請試左划與右划。';bleUpdateUI();};
+$('#bleGroup').onchange=()=>{bleGroup=$('#bleGroup').value;bleEvent('test:'+bleGroup);};
+$('#bleExport').onclick=()=>{const head=['time_ms','kind','seq','flags','ax_g','ay_g','az_g','gx_deg_s','gy_deg_s','gz_deg_s','label','speed_deg_s','test_group','sensitivity','start_threshold','score','margin','template_json','swing_angle_deg','minimum_angle_deg','stroke_state'];const meta=Object.entries(bleSamples).filter(([k,v])=>v).map(([k,v])=>[Math.round(performance.now()),'template','','','','','','','','',k,v.peak,'',bleSensitivity(),bleFloor().toFixed(1),'','',JSON.stringify(v)]);const mountMeta=[Math.round(performance.now()),'setting','','','','','','','','','mount:'+$('#bleMount').value];const csv='\uFEFF'+[head,mountMeta,...meta,...bleLog].map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='canoe-game-ble-v43-'+new Date().toISOString().replace(/[:.]/g,'-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+try{const s=localStorage.getItem('canoe_game_ble_v43_sensitivity')??localStorage.getItem('canoe_game_ble_v42_sensitivity')??localStorage.getItem('canoe_game_ble_v41_sensitivity');if(s&&+s>=1&&+s<=5)$('#bleSensitivity').value=s;}catch(e){}
+$('#bleReset').onclick=()=>{bleSamples=defaultPaddleSamples();bleDefault=true;learnedAxis=null;bleProjectionAxis=null;bleSave();bleMsg='已重置動作偵測；感測器方向選項維持不變。';bleResetMotion();bleUpdateUI();};
+setInterval(()=>{if(bleCapture&&performance.now()>bleCapture.end+1100){bleCapture=null;bleMsg='未收到資料，請重新錄製。';}
+ if(bleWanted&&playing&&!bleLiveReady())blePause('無線資料中斷，遊戲已暫停。請確認裝置連線。');
+ bleUpdateUI();},125);
+bleUpdateUI();
+
 const clock=new T.Clock();function frame(){requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;water.material.uniforms.time.value+=dt*.35;
-if(playing){const now=performance.now(),c=cfg();for(const [s,last] of keys)if(now-last>=300){keys.set(s,now);hit(s)}elapsed+=dt;boost=Math.max(0,boost-dt);const flow=c.flow*(boost>0?1.6:1),ex=speed-flow,room=clamp(1-ex/c.maxEx,0,1);let F=0,Tq=0;for(const p of pulses){p.t+=dt;const k=p.t<p.d?Math.sin(Math.PI*p.t/p.d)*Math.PI/(2*p.d):0,kf=p.t<.4?Math.sin(Math.PI*p.t/.4)*Math.PI/.8:0;F+=c.thrust*p.s*kf*room;Tq+=p.dir*c.turn*p.s*k}pulses=pulses.filter(p=>p.t<p.d);speed+=F*dt;speed-=(ex>0?ex*c.drag*(boost>0?.25:1):ex*(boost>0?3.5:1.2))*dt;speed=clamp(speed,0,c.flow*1.6+c.maxEx+5.5);yaw+=Tq*dt;yaw*=Math.exp(-2.2*dt);const near=Math.abs(boat.position.x)-(RW-8);if(near>0)yaw-=Math.sign(boat.position.x)*near*.12*dt*(Math.sign(heading)===Math.sign(boat.position.x)?2:1);heading=clamp(heading+yaw*dt-heading*c.assist*.4*dt,-1.05,1.05);const gr=1-Math.exp(-4.5*dt);vx+=(Math.sin(heading)*speed-vx)*gr;vz+=(-Math.cos(heading)*speed-vz)*gr;const ox=boat.position.x,oz=boat.position.z;boat.position.x+=vx*dt;boat.position.z+=vz*dt;const lim=RW-2.3;if(Math.abs(boat.position.x)>lim){const s=Math.sign(boat.position.x);boat.position.x=s*lim;vx=-s*1.5;heading=heading*.5-s*.08;yaw*=.4}boat.rotation.y=-heading;
+if(playing){const now=performance.now(),c=cfg();for(const [s,last] of keys)if(!bleWanted&&now-last>=300){keys.set(s,now);hit(s)}elapsed+=dt;boost=Math.max(0,boost-dt);const flow=c.flow*(boost>0?1.6:1),ex=speed-flow,room=clamp(1-ex/c.maxEx,0,1);let F=0,Tq=0;for(const p of pulses){p.t+=dt;const k=p.t<p.d?Math.sin(Math.PI*p.t/p.d)*Math.PI/(2*p.d):0,kf=p.t<.4?Math.sin(Math.PI*p.t/.4)*Math.PI/.8:0;F+=c.thrust*p.s*kf*room;Tq+=p.dir*c.turn*p.s*k}pulses=pulses.filter(p=>p.t<p.d);speed+=F*dt;speed-=(ex>0?ex*c.drag*(boost>0?.25:1):ex*(boost>0?3.5:1.2))*dt;speed=clamp(speed,0,c.flow*1.6+c.maxEx+5.5);yaw+=Tq*dt;yaw*=Math.exp(-2.2*dt);const near=Math.abs(boat.position.x)-(RW-8);if(near>0)yaw-=Math.sign(boat.position.x)*near*.12*dt*(Math.sign(heading)===Math.sign(boat.position.x)?2:1);heading=clamp(heading+yaw*dt-heading*c.assist*.4*dt,-1.05,1.05);const gr=1-Math.exp(-4.5*dt);vx+=(Math.sin(heading)*speed-vx)*gr;vz+=(-Math.cos(heading)*speed-vz)*gr;const ox=boat.position.x,oz=boat.position.z;boat.position.x+=vx*dt;boat.position.z+=vz*dt;const lim=RW-2.3;if(Math.abs(boat.position.x)>lim){const s=Math.sign(boat.position.x);boat.position.x=s*lim;vx=-s*1.5;heading=heading*.5-s*.08;yaw*=.4}boat.rotation.y=-heading;
 const fx=Math.sin(heading),fz=-Math.cos(heading);function contact(bx,bz,rad){let dx=bx-boat.position.x,dz=bz-boat.position.z,along=clamp(dx*fx+dz*fz,-1.1,3.25),cx=boat.position.x+fx*along,cz=boat.position.z+fz*along,nx=cx-bx,nz=cz-bz,d=Math.hypot(nx,nz),radius=rad+.72*Math.max(.35,Math.sqrt(Math.max(0,1-((along-1.1)/2.65)**2)));if(d>=radius)return false;if(d<.0001){nx=Math.cos(heading);nz=Math.sin(heading);d=1;boat.position.x+=nx*radius;boat.position.z+=nz*radius}else{boat.position.x+=nx/d*(radius-d+.02);boat.position.z+=nz/d*(radius-d+.02)}const inward=vx*nx/d+vz*nz/d;if(inward<0){vx-=inward*nx/d;vz-=inward*nz/d}return true;}
 for(const b of buoys)if(contact(b.x,b.z,b.radius)){speed*=.75;yaw*=.4;b.kick=1;if(!b.last||now-b.last>1200){b.last=now;bumps++;toast('碰到航門，調整方向',190);ripple(b.x,b.z,.5,.5,1.5,.65)}}
 for(const r of course.rocks)if(contact(r.x,r.z,r.radius)&&now-r.last>1800){r.last=now;bumps++;earned=Math.max(0,earned-c.pen);toast('碰到石頭，慢慢划',170);speed*=.4;boost=0;vx*=.4;vz*=.4;}
@@ -193,6 +568,12 @@ for(const p of foam){if(!p.o.visible)continue;p.age+=dt;let k=p.age/p.life;if(k>
 for(const person of residents){const a=person.userData.activity,phase=t*3.5+person.userData.startZ*.13;if(a===0||a===1||a===4){person.position.z=person.userData.startZ+Math.sin(t*.48+person.userData.startZ*.03)*3;person.position.y=1.14+.045*Math.abs(Math.sin(phase));person.rotation.y=Math.cos(t*.48+person.userData.startZ*.03)>0?Math.PI:0;for(const limb of person.children){if(limb.userData.walkLeg)limb.rotation.x=Math.sin(phase)*limb.userData.walkLeg*2.1;if(limb.userData.walkArm)limb.rotation.x=-Math.sin(phase)*limb.userData.walkArm*.52;if(limb.userData.dog){for(const part of limb.children){if(part.userData.dogLeg)part.rotation.z=Math.sin(phase*1.3)*part.userData.dogLeg*.32;if(part.userData.dogTail)part.rotation.x=Math.sin(phase*1.5)*.45}}}}}for(const f of swimmingFish){const ph=t*.8+f.userData.fishPhase;f.position.x=f.userData.fishBaseX+Math.sin(ph)*1.5;f.position.z=f.userData.fishBaseZ+Math.cos(ph)*1.2;f.position.y=.035;f.rotation.y=Math.atan2(-1.2*Math.sin(ph),1.5*Math.cos(ph));for(const part of f.children)if(part.userData.fishTail)part.rotation.y=Math.sin(t*6+f.userData.fishPhase)*.35}boat.updateMatrixWorld(true);for(const fish of nearFish){const i=fish.userData.nearFishIndex;const pos=boat.worldToLocal(fish.position.clone());if(!fish.userData.initialized||pos.z> -4||pos.z< -28||Math.abs(pos.x)>12){const spot=boat.localToWorld(new T.Vector3([-3.6,3.4,.5][i],0,-10-i*3));fish.position.set(spot.x,.035,spot.z);fish.userData.initialized=true}const ph=t*1.8+i*2.1;fish.position.x+=Math.cos(ph)*dt*.5;fish.position.z+=Math.sin(ph)*dt*.5;fish.position.y=.035;fish.rotation.y=ph*.25;for(const part of fish.children)if(part.userData.fishTail)part.rotation.y=Math.sin(t*7+i)*.55}for(const cloud of distantClouds){const u=cloud.userData;const repeat=Math.floor((-boat.position.z-u.cloudZ+200)/240);cloud.position.set(u.cloudX,u.cloudY,-u.cloudZ-repeat*240)}for(const bird of flyingBirds){const ph=t*.65+bird.userData.phase;bird.position.set(boat.position.x+bird.userData.offsetX+Math.sin(ph)*5,12+Math.sin(ph*.8)*1.5,boat.position.z-bird.userData.offsetZ+Math.cos(ph)*4);bird.rotation.y=-Math.PI/2;for(const w of bird.children)if(w.userData.wing)w.rotation.z=w.userData.wing*Math.sin(t*6+bird.userData.phase)*.38;}
 for(const arm of waveArms)arm.rotation.z=.9+.35*Math.sin(t*2.3+arm.parent.position.z*.2);for(const b of buoys){b.kick*=Math.exp(-dt*3);b.group.position.y=.045*Math.sin(t*1.6+b.z);b.group.rotation.z=.035*Math.sin(t*1.2+b.x)+b.kick*.19;}let a=stroke>0?Math.sin(Math.PI*(1-stroke)) : 0;const sm=1-Math.exp(-8*dt);paddle.position.x=lerp(paddle.position.x,side*(.9+.3*a),sm);paddle.position.y=lerp(paddle.position.y,1.15-.22*a,sm);paddle.position.z=lerp(paddle.position.z,-1.05+.8*a,sm);paddle.rotation.z=lerp(paddle.rotation.z,side*.55*a,sm);paddle.rotation.x=lerp(paddle.rotation.x,-.5*a,sm);boat.position.y=.018*Math.sin(t*1.4);updateWorld();boostYellow.color.setRGB(1,.75+.2*Math.sin(t*6),.10);$('#boostFX').classList.toggle('on',playing&&boost>0);camera.fov+=(65+(playing&&boost>0?5:0)-camera.fov)*Math.min(1,dt*3);camera.updateProjectionMatrix();sky.position.copy(boat.position);renderer.render(scene,camera);if(previewRenderer&&!$('#overlay').hidden&&!$('#shopScreen').hidden){const cv=$('#previewCanvas'),w=cv.clientWidth,h=cv.clientHeight;if(w&&h){previewRenderer.setSize(w,h,false);previewCamera.aspect=w/h;previewCamera.updateProjectionMatrix();if(previewModel)previewModel.rotation.y+=dt*.45;previewRenderer.render(previewScene,previewCamera)}}}frame();
 </script></body></html>
+
+
+
+
+
+
 
 
 
