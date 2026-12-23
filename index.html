@@ -246,6 +246,7 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updat
 // Bluetooth paddle trial: same 18-byte protocol as existing M5StickC Plus firmware.
 const BLE_SERVICE='9b8c0001-75a8-4b45-a6f5-38fce870bb10', BLE_DATA='9b8c0002-75a8-4b45-a6f5-38fce870bb10';
 const BLE_NAMES={L:'左划',R:'右划',X:'換邊／抬槳'};
+let bleParseIssue='';
 let bleDevice=null,bleChar=null,bleWanted=false,bleConnecting=false,bleFlags=0,bleLast=0,bleSeq=null,bleCapture=null,bleHistory=[],bleSeg=null,bleBlock=0,bleRearm=0,bleLastSpeed=0,bleLastAction='等待划槳',bleSamples={L:null,R:null,X:null},bleMsg='',bleValley=null,bleLog=[],bleGroup='free',bleRecorded=0;
 let homeGravity=null,homeFrames=[],homeHold=0,homeArmed=true,homeAngle=180,idleNoise=1,motionAngle=0,lastMotionAngle=0,motionState='準備左划',motionNote='',bleDefault=true,learnedAxis=null,learning=null,bleProjected=0,blePackets=0,learnPreviousPeak=0;
 let bleProjectionAxis=null;
@@ -306,7 +307,13 @@ function bleUpdateUI(){
  $('#bleReadyLine').textContent=usable?(bleDefault?(learnedAxis?'已學習目前方向，可連續划槳。':'保持感測器固定，試划確認左右方向。'):'方向校正完成，可開始探索。'):bleSamples.L&&bleSamples.R?'左右動作太相似，請重錄其中一側。':'各錄一次一般速度的左划與右划。';
  const t=performance.now();
  let message=bleMsg; if(bleCapture){message=t<bleCapture.start?'準備 '+Math.ceil((bleCapture.start-t)/1000)+' 秒，保持起點姿勢。':'現在做一次 '+BLE_NAMES[bleCapture.label]+'，停在終點 · '+Math.max(0,Math.ceil((bleCapture.end-t)/1000))+' 秒';}
- else if(linked&&!ready)message=(bleFlags&4)?'裝置校正失敗：放穩後按正面 A 鍵。':(bleFlags&2)?'裝置零點校正中，請保持靜止。':'等待即時感測資料…';
+ else if(linked&&!ready){
+   if(bleParseIssue)message=bleParseIssue;
+   else if(!bleLast)message='藍牙已連線，但尚未收到感測資料。請檢查 M5Stick 螢幕。';
+   else if(t-bleLast>=1000)message='感測資料已中斷，請確認 M5Stick 電源及藍牙連線。';
+   else if(bleFlags&4)message='裝置校正失敗：請將槳放穩，按一下正面 A 鍵後保持靜止。';
+   else message='感測器校正中：請將槳放穩，按一下正面 A 鍵後保持靜止，直到顯示 READY。';
+ }
  else if(!message)message=ready?(usable?'已連線，可以開始遊戲。':'已連線，請完成左右快速校正。'):'連接 Canoe-Paddle，即可直接開始探索。';
  $('#bleSensOut').textContent=angleGoal()+'°';$('#bleThreshold').textContent='划槳幅度門檻 '+angleGoal()+'°；往右調可偵測較小幅度。';$('#bleExport').disabled=bleLog.length===0;
  if($('#bleStatus').textContent!==message)$('#bleStatus').textContent=message;
@@ -321,7 +328,7 @@ async function bleConnect(){
    bleDevice=await navigator.bluetooth.requestDevice({filters:[{name:'Canoe-Paddle'},{services:[BLE_SERVICE]}],optionalServices:[BLE_SERVICE]});
    bleDevice.addEventListener('gattserverdisconnected',bleDisconnected);
    const server=await bleDevice.gatt.connect(),service=await server.getPrimaryService(BLE_SERVICE);
-   bleChar=await service.getCharacteristic(BLE_DATA);bleFlags=0;bleLast=0;bleSeq=null;blePackets=0;learnedAxis=null;bleProjectionAxis=null;bleResetMotion();
+   bleChar=await service.getCharacteristic(BLE_DATA);bleParseIssue='';bleFlags=0;bleLast=0;bleSeq=null;blePackets=0;learnedAxis=null;bleProjectionAxis=null;bleResetMotion();
    bleChar.addEventListener('characteristicvaluechanged',bleReceive);
    await bleChar.startNotifications();bleWanted=true;keys.clear();
    if(D.ok){vid.srcObject?.getTracks().forEach(t=>t.stop());vid.srcObject=null;D.ok=false;$('#camBox').hidden=true;$('#camBtn').textContent='開啟鏡頭';resetDetection();}
@@ -339,14 +346,14 @@ function blePause(reason){
 function bleDisconnected(){
  if(bleChar)bleChar.removeEventListener('characteristicvaluechanged',bleReceive);
  if(bleDevice)bleDevice.removeEventListener('gattserverdisconnected',bleDisconnected);
- bleChar=null;bleDevice=null;bleLast=0;bleFlags=0;bleCapture=null;blePause('藍牙中斷，遊戲已暫停。請重新連線。');
+ bleChar=null;bleDevice=null;bleLast=0;bleFlags=0;bleParseIssue='';bleCapture=null;blePause('藍牙中斷，遊戲已暫停。請重新連線。');
  bleMsg='船槳已中斷，請重新連接或改用鍵盤／鏡頭。';bleUpdateUI();
 }
 function bleSkip(){
  bleWanted=false;bleCapture=null;bleResetMotion();
  if(bleChar)bleChar.removeEventListener('characteristicvaluechanged',bleReceive);
  if(bleDevice){bleDevice.removeEventListener('gattserverdisconnected',bleDisconnected);if(bleDevice.gatt.connected)bleDevice.gatt.disconnect();}
- bleDevice=null;bleChar=null;bleLast=0;bleFlags=0;bleMsg='目前使用鍵盤／鏡頭，可開始探索。';bleUpdateUI();
+ bleDevice=null;bleChar=null;bleLast=0;bleFlags=0;bleParseIssue='';bleMsg='目前使用鍵盤／鏡頭，可開始探索。';bleUpdateUI();
 }
 function bleRecord(k){
  if(!bleLiveReady()||bleCapture)return;
@@ -556,8 +563,11 @@ function bleMotion(s,t){
  motionNote=h.fired?'等待回槳':'以目前固定方式持槳';
 }
 function bleReceive(e){
- let s;try{s=bleParse(e.target.value)}catch(err){bleMsg=err.message;blePause(bleMsg);return;}
+ let s;try{s=bleParse(e.target.value)}catch(err){bleParseIssue='收到的感測資料格式不符，請確認裝置使用正確的船槳程式。';bleMsg=bleParseIssue;blePause(bleMsg);bleUpdateUI();return;}
+ if(bleParseIssue){bleParseIssue='';bleMsg='已收到感測資料，請確認裝置完成校正。';}
+ const previousFlags=bleFlags;
  const t=performance.now(),gap=bleLast?t-bleLast:0,delta=bleSeq===null?1:(s.seq-bleSeq+65536)%65536;bleLast=t;bleSeq=s.seq;bleFlags=s.flags;bleLastSpeed=s.speed;
+ if((s.flags&1)&&!(previousFlags&1))bleMsg='感測器已就緒，可以開始探索。';
  if(delta===0)return;blePackets++;
  if(gap>500||delta>15){bleResetMotion();if(bleCapture){bleCapture=null;bleMsg='資料中斷，請重新錄製。';}}
  if(!(s.flags&1)){if(bleCapture){bleCapture=null;bleMsg='請完成裝置零點校正後再錄製。'}blePause('裝置正在校正，遊戲已暫停。');return;}
@@ -620,6 +630,7 @@ for(const p of foam){if(!p.o.visible)continue;p.age+=dt;let k=p.age/p.life;if(k>
 for(const person of residents){const a=person.userData.activity,phase=t*3.5+person.userData.startZ*.13;if(a===0||a===1||a===4){person.position.z=person.userData.startZ+Math.sin(t*.48+person.userData.startZ*.03)*3;person.position.y=1.14+.045*Math.abs(Math.sin(phase));person.rotation.y=Math.cos(t*.48+person.userData.startZ*.03)>0?Math.PI:0;for(const limb of person.children){if(limb.userData.walkLeg)limb.rotation.x=Math.sin(phase)*limb.userData.walkLeg*2.1;if(limb.userData.walkArm)limb.rotation.x=-Math.sin(phase)*limb.userData.walkArm*.52;if(limb.userData.dog){for(const part of limb.children){if(part.userData.dogLeg)part.rotation.z=Math.sin(phase*1.3)*part.userData.dogLeg*.32;if(part.userData.dogTail)part.rotation.x=Math.sin(phase*1.5)*.45}}}}}for(const f of swimmingFish){const ph=t*.8+f.userData.fishPhase;f.position.x=f.userData.fishBaseX+Math.sin(ph)*1.5;f.position.z=f.userData.fishBaseZ+Math.cos(ph)*1.2;f.position.y=.035;f.rotation.y=Math.atan2(-1.2*Math.sin(ph),1.5*Math.cos(ph));for(const part of f.children)if(part.userData.fishTail)part.rotation.y=Math.sin(t*6+f.userData.fishPhase)*.35}boat.updateMatrixWorld(true);for(const fish of nearFish){const i=fish.userData.nearFishIndex;const pos=boat.worldToLocal(fish.position.clone());if(!fish.userData.initialized||pos.z> -4||pos.z< -28||Math.abs(pos.x)>12){const spot=boat.localToWorld(new T.Vector3([-3.6,3.4,.5][i],0,-10-i*3));fish.position.set(spot.x,.035,spot.z);fish.userData.initialized=true}const ph=t*1.8+i*2.1;fish.position.x+=Math.cos(ph)*dt*.5;fish.position.z+=Math.sin(ph)*dt*.5;fish.position.y=.035;fish.rotation.y=ph*.25;for(const part of fish.children)if(part.userData.fishTail)part.rotation.y=Math.sin(t*7+i)*.55}for(const cloud of distantClouds){const u=cloud.userData;const repeat=Math.floor((-boat.position.z-u.cloudZ+200)/240);cloud.position.set(u.cloudX,u.cloudY,-u.cloudZ-repeat*240)}for(const bird of flyingBirds){const ph=t*.65+bird.userData.phase;bird.position.set(boat.position.x+bird.userData.offsetX+Math.sin(ph)*5,12+Math.sin(ph*.8)*1.5,boat.position.z-bird.userData.offsetZ+Math.cos(ph)*4);bird.rotation.y=-Math.PI/2;for(const w of bird.children)if(w.userData.wing)w.rotation.z=w.userData.wing*Math.sin(t*6+bird.userData.phase)*.38;}
 for(const arm of waveArms)arm.rotation.z=.9+.35*Math.sin(t*2.3+arm.parent.position.z*.2);for(const b of buoys){b.kick*=Math.exp(-dt*3);b.group.position.y=.045*Math.sin(t*1.6+b.z);b.group.rotation.z=.035*Math.sin(t*1.2+b.x)+b.kick*.19;}let a=stroke>0?Math.sin(Math.PI*(1-stroke)) : 0;const sm=1-Math.exp(-8*dt);paddle.position.x=lerp(paddle.position.x,side*(paddleClearance+.30*a),sm);paddle.position.y=lerp(paddle.position.y,1.15-.22*a,sm);paddle.position.z=lerp(paddle.position.z,-1.05+.8*a,sm);paddle.rotation.z=lerp(paddle.rotation.z,side*.55*a,sm);paddle.rotation.x=lerp(paddle.rotation.x,-.5*a,sm);boat.position.y=.018*Math.sin(t*1.4);updateWorld();boostYellow.color.setRGB(1,.75+.2*Math.sin(t*6),.10);$('#boostFX').classList.toggle('on',playing&&boost>0);camera.fov+=(65+(playing&&boost>0?5:0)-camera.fov)*Math.min(1,dt*3);camera.updateProjectionMatrix();sky.position.copy(boat.position);renderer.render(scene,camera);if(previewRenderer&&!$('#overlay').hidden&&!$('#shopScreen').hidden){const cv=$('#previewCanvas'),w=cv.clientWidth,h=cv.clientHeight;if(w&&h){previewRenderer.setSize(w,h,false);previewCamera.aspect=w/h;previewCamera.updateProjectionMatrix();if(previewModel)previewModel.rotation.y+=dt*.45;previewRenderer.render(previewScene,previewCamera)}}}frame();
 </script></body></html>
+
 
 
 
